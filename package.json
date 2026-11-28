@@ -1,6 +1,6 @@
 {
   "name": "ampost-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Ampost plugin marketplace for Claude Code, and Agent Skills for Codex, Cursor and other agents: post, schedule, repurpose and report on social media through the Ampost MCP server",
   "license": "MIT",
@@ -22,6 +22,7 @@
   },
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
+    "build:clawhub": "node scripts/build-clawhub.mjs",
     "validate": "claude plugin validate --strict ."
   }
 }

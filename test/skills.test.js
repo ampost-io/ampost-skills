@@ -3,10 +3,14 @@
 //   files load in Claude Code, Codex, Cursor and other clients;
 // - every Ampost tool a skill names exists on the MCP server, and every example's arguments are
 //   arguments of its tool (test/mcp-tools.json, exported from the server code);
-// - the marketplace, plugin and package manifests agree.
+// - the marketplace, plugin and package manifests agree;
+// - the umbrella skill social-media-posting calls only real `ampost` CLI commands and flags
+//   (test/cli-commands.json, from `ampost-cli --help`), and its ClawHub copy carries ?ref=clawhub.
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { buildClawhub, SKILL as UMBRELLA } from "../scripts/build-clawhub.mjs";
 import { test } from "node:test";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -19,31 +23,42 @@ const platforms = Object.keys(snapshot.platformOptions);
 const pkg = readJson("package.json");
 const plugin = readJson(".claude-plugin/plugin.json");
 const marketplace = readJson(".claude-plugin/marketplace.json");
+const cli = readJson("test/cli-commands.json").commands;
 
 const SPEC_FIELDS = ["name", "description", "license", "compatibility", "metadata", "allowed-tools"];
 const TOOL_PREFIXES = ["accounts", "analytics", "docs", "feedback", "media", "platform_sets", "platforms", "posts", "queue", "webhooks"];
 const TOOL_PATTERN = new RegExp(`^(?:mcp__\\w+?__)?((?:${TOOL_PREFIXES.join("|")})_[a-z_]+)$`);
 
-/** The YAML subset the skills use: `key: value` lines and one level of nested string map. */
+/**
+ * The YAML subset the skills use: `key: value` lines, nested maps by two-space indent, and `- item`
+ * lists (the umbrella skill's `metadata.openclaw`).
+ */
 function parseFrontmatter(source) {
   const match = source.match(/^---\n([\s\S]*?)\n---\n/);
   assert.ok(match, "SKILL.md must start with --- frontmatter");
   const fields = {};
-  let parent = null;
+  const stack = [{ indent: -1, node: fields }];
+  let pending = null; // a `key:` with no value: a map or a list, decided by the next line
   for (const line of match[1].split("\n")) {
-    const nested = line.match(/^ {2}([\w-]+):\s*(.*)$/);
-    if (nested && parent) {
-      fields[parent][nested[1]] = unquote(nested[2]);
+    const indent = line.match(/^ */)[0].length;
+    while (stack.length > 1 && indent <= stack.at(-1).indent) stack.pop();
+    const item = line.match(/^ *- (.+)$/);
+    if (item) {
+      assert.ok(pending, `list item without a key: ${line}`);
+      if (!Array.isArray(pending.parent[pending.key])) pending.parent[pending.key] = [];
+      pending.parent[pending.key].push(unquote(item[1]));
       continue;
     }
-    const top = line.match(/^([\w-]+):\s*(.*)$/);
-    assert.ok(top, `unexpected frontmatter line: ${line}`);
-    if (top[2] === "") {
-      parent = top[1];
-      fields[parent] = {};
+    const pair = line.match(/^ *([\w-]+):\s*(.*)$/);
+    assert.ok(pair, `unexpected frontmatter line: ${line}`);
+    const parent = stack.at(-1).node;
+    assert.ok(!Array.isArray(parent), `unexpected frontmatter line: ${line}`);
+    if (pair[2] === "") {
+      parent[pair[1]] = {};
+      pending = { parent, key: pair[1] };
+      stack.push({ indent, node: parent[pair[1]] });
     } else {
-      parent = null;
-      fields[top[1]] = unquote(top[2]);
+      parent[pair[1]] = unquote(pair[2]);
     }
   }
   return { fields, body: source.slice(match[0].length) };
@@ -68,9 +83,24 @@ const skillNames = readdirSync(join(root, "skills"), { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
   .sort();
+const taskSkills = skillNames.filter((name) => name !== UMBRELLA);
 
-test("the plugin ships the seven skills", () => {
-  assert.deepEqual(skillNames, [
+/** A skill's markdown files, relative to its folder: SKILL.md and its references. */
+function skillFiles(name, dir = join(root, "skills", name)) {
+  const references = existsSync(join(dir, "references")) ? readdirSync(join(dir, "references")).sort() : [];
+  return ["SKILL.md", ...references.map((file) => `references/${file}`)];
+}
+
+/** The text an agent reads: SKILL.md without its frontmatter, then every reference. */
+function skillText(name) {
+  return skillFiles(name)
+    .map((file) => read(`skills/${name}/${file}`))
+    .map((source, index) => (index === 0 ? parseFrontmatter(source).body : source))
+    .join("\n");
+}
+
+test("the plugin ships the seven task skills and the umbrella skill", () => {
+  assert.deepEqual(taskSkills, [
     "blog-to-posts",
     "csv-bulk-import",
     "post-everywhere",
@@ -79,6 +109,7 @@ test("the plugin ships the seven skills", () => {
     "schedule-week",
     "weekly-analytics-report",
   ]);
+  assert.ok(skillNames.includes(UMBRELLA));
 });
 
 for (const name of skillNames) {
@@ -97,15 +128,21 @@ for (const name of skillNames) {
     assert.ok(fields.compatibility.length <= 500, "compatibility: at most 500 characters");
     assert.equal(fields.license, pkg.license);
     assert.equal(fields.metadata.version, pkg.version, "metadata.version follows package.json");
-    for (const value of Object.values(fields.metadata)) assert.equal(typeof value, "string");
+    for (const [key, value] of Object.entries(fields.metadata)) {
+      if (key !== "openclaw") assert.equal(typeof value, "string", `metadata.${key} must be a string`);
+    }
 
     assert.ok(body.split("\n").length < 500, "keep SKILL.md under 500 lines");
-    assert.ok(!/\$ARGUMENTS|\$\{CLAUDE_/.test(body), "Claude Code substitutions do not work in other clients");
+    assert.ok(!/\$ARGUMENTS|\$\{CLAUDE_/.test(skillText(name)), "Claude Code substitutions do not work in other clients");
+  });
+
+  test(`${name}: its description names only live platforms, and X with the plan note`, () => {
+    const { description } = parseFrontmatter(read(`skills/${name}/SKILL.md`)).fields;
+    assertPlatformNote(description, name);
   });
 
   test(`${name}: every tool it names exists on the MCP server`, () => {
-    const { body } = parseFrontmatter(read(`skills/${name}/SKILL.md`));
-    const named = [...body.matchAll(/`([^`\s]+)`/g)]
+    const named = [...skillText(name).matchAll(/`([^`\s]+)`/g)]
       .map(([, code]) => code.match(TOOL_PATTERN)?.[1])
       .filter(Boolean);
     assert.ok(named.length > 0);
@@ -113,8 +150,7 @@ for (const name of skillNames) {
   });
 
   test(`${name}: its example calls a real tool with real arguments`, () => {
-    const { body } = parseFrontmatter(read(`skills/${name}/SKILL.md`));
-    const found = examples(body);
+    const found = examples(skillText(name));
     assert.ok(found.length > 0, "each skill has a `<tool>` arguments: example");
 
     for (const { tool, args } of found) {
@@ -135,6 +171,20 @@ for (const name of skillNames) {
   });
 }
 
+/** TikTok and LinkedIn only as "coming soon", and X only with "depends on plan". */
+function assertPlatformNote(text, where) {
+  for (const platform of ["TikTok", "LinkedIn"]) {
+    if (text.includes(platform)) assert.match(text, /coming soon/i, `${where}: ${platform} is named as available`);
+  }
+  if (/\bX\b/.test(text)) assert.match(text, /X depends on plan|X, which depends on plan|where X depends on plan/, `${where}: X needs the plan note`);
+}
+
+test("the plugin and marketplace descriptions name only live platforms, and X with the plan note", () => {
+  assertPlatformNote(plugin.description, "plugin.json");
+  assertPlatformNote(marketplace.description, "marketplace.json");
+  for (const entry of marketplace.plugins) assertPlatformNote(entry.description, `marketplace.json ${entry.name}`);
+});
+
 test("the marketplace lists the plugin at its root, under the manifest's name", () => {
   assert.equal(marketplace.plugins.length, 1);
   assert.equal(marketplace.plugins[0].name, plugin.name, "entry name and plugin.json name must match");
@@ -152,11 +202,95 @@ test("the plugin connects the hosted MCP server with OAuth (no key in the config
   assert.equal(mcpServers.ampost.headers, undefined, "a static Authorization header turns off OAuth sign-in");
 });
 
+const AMPOST_LINK = /https:\/\/ampost\.io[^\s)"'`>]*/g;
+
 test("links to ampost.io carry ?ref=github", () => {
-  const files = ["README.md", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ...skillNames.map((name) => `skills/${name}/SKILL.md`)];
+  const files = ["README.md", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ...taskSkills.map((name) => `skills/${name}/SKILL.md`)];
   for (const file of files) {
-    for (const [url] of read(file).matchAll(/https:\/\/ampost\.io[^\s)"'`>]*/g)) {
+    for (const [url] of read(file).matchAll(AMPOST_LINK)) {
       assert.match(url, /[?&]ref=github/, `${file}: ${url}`);
     }
+  }
+});
+
+// The umbrella skill for skills.sh and ClawHub: the CLI is the main path, MCP is optional.
+
+const umbrella = parseFrontmatter(read(`skills/${UMBRELLA}/SKILL.md`));
+
+test(`${UMBRELLA}: declares what ClawHub checks: the key and the binaries it runs`, () => {
+  assert.deepEqual(umbrella.fields.metadata.openclaw, {
+    requires: { env: ["AMPOST_API_KEY"], bins: ["node", "npx"] },
+    primaryEnv: "AMPOST_API_KEY",
+    homepage: "https://ampost.io/?ref=skills-sh",
+  });
+  const text = skillText(UMBRELLA);
+  const envs = new Set([...text.matchAll(/\b(AMPOST_[A-Z_]+)\b/g)].map(([, env]) => env));
+  assert.deepEqual([...envs], ["AMPOST_API_KEY"], "every environment variable the skill reads is declared");
+  assert.ok(!/\bcurl\b|\bwget\b|\bjq\b|\bpython/.test(text), "the skill runs only node and npx");
+});
+
+test(`${UMBRELLA}: every ampost command and flag it uses exists in the CLI`, () => {
+  const commands = Object.keys(cli).sort((a, b) => b.length - a.length);
+  const text = skillText(UMBRELLA);
+  // Commands in code: `ampost ...` spans and lines of ```sh blocks, with \ continuations joined.
+  const blocks = [...text.matchAll(/```sh\n([\s\S]*?)```/g)].flatMap(([, code]) => code.replace(/\\\n\s*/g, " ").split("\n"));
+  const spans = [...text.replace(/\n\s*/g, " ").matchAll(/`(ampost [^`]+)`/g)].map(([, code]) => code);
+  const calls = [...blocks, ...spans].flatMap((line) => [...line.matchAll(/(?:^|\s)ampost ([^#]*)/g)].map(([, rest]) => rest.trim()));
+  assert.ok(calls.length > 10);
+  for (const call of calls) {
+    if (/^<command>/.test(call)) continue;
+    const command = commands.find((name) => call === name || call.startsWith(`${name} `));
+    assert.ok(command, `ampost ${call}: unknown command`);
+    for (const [flag] of call.slice(command.length).matchAll(/(?<=^|\s)--?[a-z][a-z-]*/g)) {
+      assert.ok(cli[command].includes(flag), `ampost ${command} has no ${flag}`);
+    }
+  }
+});
+
+test(`${UMBRELLA}: the router lists a reference file for each task skill`, () => {
+  for (const name of taskSkills) {
+    assert.ok(umbrella.body.includes(`(references/${name}.md)`), `no router row for ${name}`);
+    assert.ok(existsSync(join(root, "skills", UMBRELLA, "references", `${name}.md`)));
+  }
+  for (const [, target] of skillText(UMBRELLA).matchAll(/\]\(((?:references\/)?[a-z-]+\.md)\)/g)) {
+    const path = target.startsWith("references/") ? target : `references/${target}`;
+    assert.ok(existsSync(join(root, "skills", UMBRELLA, path)), `broken link ${target}`);
+  }
+});
+
+test(`${UMBRELLA}: names TikTok and LinkedIn only as coming soon`, () => {
+  for (const line of skillText(UMBRELLA).split("\n")) {
+    if (/TikTok|LinkedIn/.test(line)) assert.match(line, /coming soon|coming_soon|PLATFORM_COMING_SOON/i, line);
+  }
+});
+
+test(`${UMBRELLA}: links in the repo copy carry ?ref=skills-sh`, () => {
+  for (const file of skillFiles(UMBRELLA)) {
+    const urls = [...read(`skills/${UMBRELLA}/${file}`).matchAll(AMPOST_LINK)].map(([url]) => url);
+    for (const url of urls) assert.match(url, /[?&]ref=skills-sh(?:$|[&#])/, `${file}: ${url}`);
+  }
+});
+
+test(`${UMBRELLA}: the ClawHub copy carries ?ref=clawhub and no licence line`, () => {
+  const out = mkdtempSync(join(tmpdir(), "clawhub-"));
+  try {
+    const dir = buildClawhub(out);
+    assert.deepEqual(skillFiles(UMBRELLA, dir), skillFiles(UMBRELLA));
+    let links = 0;
+    for (const file of skillFiles(UMBRELLA, dir)) {
+      const source = readFileSync(join(dir, file), "utf8");
+      assert.ok(!source.includes("ref=skills-sh"), `${file} still has ref=skills-sh`);
+      for (const [url] of source.matchAll(AMPOST_LINK)) {
+        links++;
+        assert.match(url, /[?&]ref=clawhub(?:$|[&#])/, `${file}: ${url}`);
+      }
+    }
+    assert.ok(links > 5);
+    const { fields } = parseFrontmatter(readFileSync(join(dir, "SKILL.md"), "utf8"));
+    assert.equal(fields.license, undefined, "ClawHub publishes under MIT-0 and refuses other licence terms");
+    assert.equal(fields.metadata.openclaw.homepage, "https://ampost.io/?ref=clawhub");
+    assert.equal(fields.description, umbrella.fields.description);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
   }
 });

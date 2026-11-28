@@ -1,14 +1,14 @@
 ---
 name: repurpose-video
-description: Repurpose one short vertical video for TikTok, Instagram Reels and YouTube Shorts (and optionally Facebook Reels, Threads, Bluesky, X or Pinterest) with Ampost. Checks the video against each platform's video rules from platforms_list, writes a caption, title and hashtags per platform, asks for the options each platform requires (YouTube madeForKids, TikTok privacy level and consent), validates, then publishes or schedules. Use when the user has a video, clip or reel and wants it on TikTok, Reels and Shorts or other short-video platforms.
+description: Repurpose one short vertical video for Instagram Reels, YouTube Shorts and Facebook Reels (and optionally Threads, Bluesky, Pinterest or X, which depends on plan; TikTok coming soon) with Ampost. Checks the video against each platform's video rules from platforms_list, writes a caption, title and hashtags per platform, asks for the options each platform requires (YouTube madeForKids, the Reel placement), validates, then publishes or schedules. Use when the user has a video, clip or reel and wants it on Reels, Shorts or other short-video platforms.
 license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, and the video as a public https URL or a file the user can upload.
 metadata:
   author: ampost
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
-# Repurpose a video for TikTok, Reels and Shorts
+# Repurpose a video for Reels and Shorts
 
 Post one video to several short-video platforms, each with its own caption and settings.
 

@@ -6,8 +6,26 @@ Pinterest, Bluesky, Telegram and Discord (LinkedIn and TikTok are coming soon) t
 one MCP server.
 
 This repo is a **Claude Code plugin marketplace**. Its plugin `ampost` adds the hosted Ampost MCP
-server and seven skills. The skills are plain [Agent Skills](https://agentskills.io), so they work in
+server and seven task skills. The skills are plain [Agent Skills](https://agentskills.io), so they work in
 Codex, Cursor, VS Code, Gemini CLI, OpenCode, Windsurf and other agents too.
+
+It also has one skill that needs no MCP server: [`social-media-posting`](skills/social-media-posting/SKILL.md)
+runs the [`ampost` CLI](https://github.com/ampost-io/ampost-cli) with an API key, for agents that
+run shell commands (OpenClaw, Codex, Claude Code and others).
+
+## Install the social-media-posting skill (no MCP needed)
+
+```bash
+npx skills add ampost-io/ampost-skills --skill social-media-posting   # skills.sh
+clawhub install social-media-posting                                  # ClawHub, for OpenClaw
+```
+
+Then give the agent an [API key](https://ampost.io/app/settings/api-keys?ref=github) in
+`AMPOST_API_KEY`, and connect your social accounts in the [dashboard](https://ampost.io/app?ref=github).
+The skill runs `npx ampost-cli` (Node.js 18 or later) for posting, scheduling, CSV import, account
+checks and analytics, and Node's `fetch` for the few platform options the CLI has no flag for
+(YouTube's `madeForKids`, a text per platform, threads). Its `references/` hold one page per task:
+the same seven tasks as the plugin's skills.
 
 ## Install in Claude Code
 
@@ -52,12 +70,13 @@ In Claude Code, a skill runs on its own when your request matches it, or as a co
 | [`post-everywhere`](skills/post-everywhere/SKILL.md) | Posts one message to all your connected accounts. Reads each platform's rules, writes shorter text where needed, checks the post with `posts_validate`, then publishes, schedules or saves a draft | "Post this to all my platforms: ..." |
 | [`blog-to-posts`](skills/blog-to-posts/SKILL.md) | Turns a blog post or URL into a post per platform, with threads on X, Bluesky and Threads | "Write social posts for https://example.com/blog/launch" |
 | [`schedule-week`](skills/schedule-week/SKILL.md) | Drafts a week of posts, sets up the posting queue if needed, and fills it | "Schedule next week's posts about our new pricing" |
-| [`repurpose-video`](skills/repurpose-video/SKILL.md) | Posts one vertical video to Instagram Reels, YouTube Shorts and TikTok, with a caption, title and settings per platform | "Post this clip as a Reel and a Short" |
+| [`repurpose-video`](skills/repurpose-video/SKILL.md) | Posts one vertical video to Instagram Reels, YouTube Shorts and Facebook Reels (TikTok coming soon), with a caption, title and settings per platform | "Post this clip as a Reel and a Short" |
 | [`weekly-analytics-report`](skills/weekly-analytics-report/SKILL.md) | Compares this week with last week: views, reach, engagement and followers per account, and the top posts | "How did my social media do this week?" |
 | [`reconnect-accounts`](skills/reconnect-accounts/SKILL.md) | Finds accounts that cannot publish (expired logins, missing permissions, no Pinterest board), reconnects them through an Ampost link, and retries the posts they failed | "Fix my broken accounts" |
+| [`social-media-posting`](skills/social-media-posting/SKILL.md) | All of the above through the `ampost` CLI and an API key, without the MCP server; routes each task to a page in its `references/` | "Post this to Threads and Bluesky" |
 | [`csv-bulk-import`](skills/csv-bulk-import/SKILL.md) | Imports posts from a CSV or spreadsheet: maps the columns, runs a dry run, fixes the rows with errors, then imports | "Import posts.csv into Ampost" |
 
-Every skill takes limits from `platforms_list` instead of assuming them, checks posts with
+Every task skill takes limits from `platforms_list` instead of assuming them, checks posts with
 `posts_validate` before `posts_create`, asks before it publishes, and sends an idempotency key, so a
 retried call never posts twice.
 
@@ -97,20 +116,39 @@ Settings, Capabilities, Skills, with Ampost added as a
 .claude-plugin/marketplace.json   the marketplace: one plugin, ampost, at the repo root
 .claude-plugin/plugin.json        the plugin manifest
 .mcp.json                         the hosted MCP server, OAuth sign-in
-skills/<name>/SKILL.md            the seven skills
-test/                             offline checks; mcp-tools.json lists the server's tools
+skills/<name>/SKILL.md            the seven task skills
+skills/social-media-posting/      the CLI-based skill for skills.sh and ClawHub, with references/
+scripts/build-clawhub.mjs         copies it to dist/clawhub/ with ?ref=clawhub links
+test/                             offline checks; mcp-tools.json lists the server's tools,
+                                  cli-commands.json the ampost CLI's commands and flags
 ```
 
 ## Develop
 
 ```bash
-npm test                 # spec, tool names and example arguments, manifests, links
+npm test                 # spec, tool names and example arguments, CLI commands, manifests, links
+npm run build:clawhub    # dist/clawhub/social-media-posting, the folder to publish on ClawHub
 claude plugin validate --strict .
 claude --plugin-dir .    # try the plugin without installing it
 ```
 
 `test/mcp-tools.json` is exported from the Ampost server code. A skill that names a tool or an
-argument the server does not have fails the tests.
+argument the server does not have fails the tests. `test/cli-commands.json` is the `ampost --help` of
+`ampost-cli` 0.1.1; `social-media-posting` fails the tests if it runs a command or flag the CLI lacks.
+
+### Publish to ClawHub
+
+The links in `skills/social-media-posting` carry `?ref=skills-sh` (installs from this repo).
+The ClawHub copy carries `?ref=clawhub` and no `license` line, since ClawHub releases every skill
+under MIT-0:
+
+```bash
+npm run build:clawhub
+clawhub skill publish dist/clawhub/social-media-posting --slug social-media-posting \
+  --name "Ampost: post to Instagram, YouTube, Threads + 6 more" --owner ampost --version 0.2.0 --dry-run
+```
+
+Run it again without `--dry-run` to publish.
 
 ## Links
 

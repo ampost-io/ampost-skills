@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+- New skill `social-media-posting` for skills.sh and ClawHub: posts, schedules, imports CSVs,
+  checks accounts and reports analytics through the `ampost` CLI (`npx ampost-cli`) and an API key
+  in `AMPOST_API_KEY`, with no MCP server. A router table sends each task to a page in its
+  `references/`, adapted from the seven task skills. `npm run build:clawhub` builds the ClawHub copy.
+- Descriptions name only the platforms that are live: `repurpose-video` no longer leads with TikTok
+  (coming soon), and X carries "depends on plan" in `post-everywhere`, `blog-to-posts`,
+  `repurpose-video` and the marketplace entry.
+
 ## 0.1.0
 
 First release.

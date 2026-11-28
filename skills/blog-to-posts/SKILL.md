@@ -1,11 +1,11 @@
 ---
 name: blog-to-posts
-description: Turn a blog post, article, changelog or any URL into platform-specific social posts (a thread for X, Bluesky and Threads, a caption for Instagram, a description for Pinterest, and so on) within each platform's limits from Ampost's platforms_list, then save them as drafts, schedule or publish them with Ampost. Use when the user shares a link or article and asks to promote it, write social posts about it, or repurpose it for social media.
+description: Turn a blog post, article, changelog or any URL into platform-specific social posts (a thread for Bluesky, Threads or X, where X depends on plan, a caption for Instagram, a description for Pinterest, and so on) within each platform's limits from Ampost's platforms_list, then save them as drafts, schedule or publish them with Ampost. Use when the user shares a link or article and asks to promote it, write social posts about it, or repurpose it for social media.
 license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, and a way to read the URL (a web fetch tool) or the article pasted by the user.
 metadata:
   author: ampost
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Turn a blog post or URL into social posts

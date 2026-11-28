@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, with analytics read access.
 metadata:
   author: ampost
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Weekly analytics report

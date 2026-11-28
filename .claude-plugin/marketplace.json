@@ -11,7 +11,7 @@
     {
       "name": "ampost",
       "source": "./",
-      "description": "Post to Instagram, Facebook, Threads, X, YouTube, Pinterest, Bluesky, Telegram and Discord from Claude Code: the Ampost MCP server plus skills for cross-posting, blog-to-social, a week of queued content, video repurposing, weekly analytics, account reconnects and CSV import",
+      "description": "Post to Instagram, Facebook, Threads, YouTube, Pinterest, Bluesky, Telegram, Discord and X (X depends on plan) from Claude Code: the Ampost MCP server plus skills for cross-posting, blog-to-social, a week of queued content, video repurposing, weekly analytics, account reconnects and CSV import",
       "category": "productivity"
     }
   ]

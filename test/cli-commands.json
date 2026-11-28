@@ -1,0 +1,199 @@
+{
+  "source": "ampost-cli 0.1.1 --help",
+  "commands": {
+    "login": [
+      "--help",
+      "--json",
+      "--no-verify"
+    ],
+    "logout": [
+      "--help",
+      "--json"
+    ],
+    "status": [
+      "--help",
+      "--json"
+    ],
+    "accounts list": [
+      "--all",
+      "--help",
+      "--json",
+      "--limit",
+      "--offset",
+      "--platform",
+      "--platform-set",
+      "--status"
+    ],
+    "accounts get": [
+      "--help",
+      "--json"
+    ],
+    "accounts disconnect": [
+      "--help",
+      "--json"
+    ],
+    "platform-sets list": [
+      "--all",
+      "--help",
+      "--json",
+      "--limit",
+      "--offset"
+    ],
+    "post": [
+      "--alt-text",
+      "--draft",
+      "--dry-run",
+      "--first-comment",
+      "--help",
+      "--idempotency-key",
+      "--json",
+      "--link",
+      "--media",
+      "--metadata",
+      "--platform-set",
+      "--platforms",
+      "--queue",
+      "--schedule",
+      "--text-file",
+      "--wait",
+      "--wait-timeout",
+      "-m",
+      "-p",
+      "-q",
+      "-s",
+      "-w"
+    ],
+    "posts list": [
+      "--all",
+      "--help",
+      "--json",
+      "--limit",
+      "--offset",
+      "--platform",
+      "--platform-set",
+      "--search",
+      "--status"
+    ],
+    "posts get": [
+      "--help",
+      "--json"
+    ],
+    "posts publish": [
+      "--help",
+      "--idempotency-key",
+      "--json",
+      "--wait",
+      "--wait-timeout",
+      "-w"
+    ],
+    "posts retry": [
+      "--account",
+      "--help",
+      "--idempotency-key",
+      "--json",
+      "--wait",
+      "--wait-timeout",
+      "-w"
+    ],
+    "posts delete": [
+      "--help",
+      "--json"
+    ],
+    "posts unpublish": [
+      "--account",
+      "--help",
+      "--json"
+    ],
+    "posts edit-published": [
+      "--account",
+      "--help",
+      "--json",
+      "--text",
+      "--text-file"
+    ],
+    "import-csv": [
+      "--dry-run",
+      "--help",
+      "--idempotency-key",
+      "--json"
+    ],
+    "analytics overview": [
+      "--account",
+      "--from",
+      "--help",
+      "--json",
+      "--platform",
+      "--platform-set",
+      "--to"
+    ],
+    "analytics posts": [
+      "--account",
+      "--all",
+      "--help",
+      "--json",
+      "--limit",
+      "--offset",
+      "--platform",
+      "--platform-set",
+      "--post"
+    ],
+    "analytics followers": [
+      "--account",
+      "--all",
+      "--from",
+      "--help",
+      "--json",
+      "--limit",
+      "--offset",
+      "--platform",
+      "--platform-set",
+      "--to"
+    ],
+    "webhooks list": [
+      "--all",
+      "--help",
+      "--json",
+      "--limit",
+      "--offset"
+    ],
+    "webhooks get": [
+      "--help",
+      "--json"
+    ],
+    "webhooks create": [
+      "--description",
+      "--events",
+      "--help",
+      "--idempotency-key",
+      "--json",
+      "--url",
+      "-e"
+    ],
+    "webhooks update": [
+      "--description",
+      "--disable",
+      "--enable",
+      "--events",
+      "--help",
+      "--json",
+      "--rotate-secret",
+      "--url",
+      "-e"
+    ],
+    "webhooks delete": [
+      "--help",
+      "--json"
+    ],
+    "webhooks test": [
+      "--help",
+      "--json"
+    ],
+    "webhooks deliveries": [
+      "--all",
+      "--help",
+      "--json",
+      "--limit",
+      "--offset"
+    ]
+  }
+}

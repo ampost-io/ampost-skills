@@ -1,11 +1,11 @@
 ---
 name: post-everywhere
-description: Post one message (text, link, images or video) to all of the user's connected social accounts with Ampost, adapted to each platform's rules, checked with posts_validate, then published, scheduled or saved as a draft. Use when the user asks to post, cross-post, share or announce something on all their platforms or on several of Instagram, Facebook, Threads, X, YouTube, Pinterest, Bluesky, Telegram, Discord, LinkedIn or TikTok.
+description: Post one message (text, link, images or video) to all of the user's connected social accounts with Ampost, adapted to each platform's rules, checked with posts_validate, then published, scheduled or saved as a draft. Use when the user asks to post, cross-post, share or announce something on all their platforms or on several of Instagram, Facebook, Threads, YouTube, Pinterest, Bluesky, Telegram, Discord or X (X depends on plan).
 license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, signed in with an Ampost account or an Ampost API key.
 metadata:
   author: ampost
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Post to all my platforms
