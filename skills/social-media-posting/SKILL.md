@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs Node.js 18 or later (npx runs the ampost-cli package from npm) and an Ampost API key in AMPOST_API_KEY. The hosted Ampost MCP server is optional.
 metadata:
   author: ampost
-  version: "0.2.0"
+  version: "0.2.1"
   openclaw:
     requires:
       env:
@@ -74,9 +74,14 @@ ampost post "We just shipped dark mode" -p threads,bluesky,facebook --idempotenc
 - `--link <url>`, `--first-comment <text>`, `--text-file notes.md` (or `-` for stdin).
 - `--wait` waits until every platform has published and prints each `publishedUrl`.
 
-The CLI sends one text to every platform and has no flags for platform options. For a different text
-per platform, a thread, YouTube (it needs `madeForKids`), an Instagram Reel's settings or a Pinterest
-board, send the request body yourself: [references/api-requests.md](references/api-requests.md).
+- **Platform options:** `-o platform.field=value` (repeatable) sets any `options.<platform>` field:
+  `-o x.text="Shorter for X"`, `-o youtube.madeForKids=false` (YouTube requires it: ask the user),
+  `-o youtube.title="..."`, `-o instagram.placement=reel`, `-o pinterest.boardId=...`. Lists take
+  `a,b`; threads, Discord embeds and polls take JSON. `--options-file options.json` reads them all
+  as one JSON object keyed by platform. `GET /api/platforms` lists each platform's options.
+- **Thread** (X, Threads, Bluesky): `-t "2/ ..."` per follow-up post, or `--thread-file thread.json`.
+- `--media-fit pad|crop|none`: how media outside a platform's aspect ratio is fitted (default pad).
+- Needs `ampost-cli` 0.2.0 or later; `npx -y ampost-cli` gets the latest.
 
 ## Tasks
 
@@ -91,7 +96,7 @@ Read the reference file for the user's task before you start:
 | Import posts from a CSV or spreadsheet | [references/csv-bulk-import.md](references/csv-bulk-import.md) |
 | Fix accounts that cannot post, retry failed posts | [references/reconnect-accounts.md](references/reconnect-accounts.md) |
 | Report on how their social media did | [references/weekly-analytics-report.md](references/weekly-analytics-report.md) |
-| Set platform options the CLI has no flag for | [references/api-requests.md](references/api-requests.md) |
+| Call an API endpoint the CLI has no command for | [references/api-requests.md](references/api-requests.md) |
 
 ## Platform notes
 

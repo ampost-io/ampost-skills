@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "ampost",
   "displayName": "Ampost",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Post, schedule and analyze social media from Claude Code with Ampost: the hosted MCP server (OAuth sign-in) and skills for cross-posting, blog-to-social, a week of queued content, video repurposing, weekly analytics, account reconnects and CSV import",
   "author": {
     "name": "Ampost",

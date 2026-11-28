@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, and a way to read the URL (a web fetch tool) or the article pasted by the user.
 metadata:
   author: ampost
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Turn a blog post or URL into social posts

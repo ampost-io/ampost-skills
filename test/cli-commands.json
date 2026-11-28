@@ -1,5 +1,5 @@
 {
-  "source": "ampost-cli 0.1.1 --help",
+  "source": "ampost-cli 0.2.0 --help",
   "commands": {
     "login": [
       "--help",
@@ -49,18 +49,26 @@
       "--json",
       "--link",
       "--media",
+      "--media-fit",
       "--metadata",
+      "--option",
+      "--options",
+      "--options-file",
       "--platform-set",
       "--platforms",
       "--queue",
       "--schedule",
       "--text-file",
+      "--thread",
+      "--thread-file",
       "--wait",
       "--wait-timeout",
       "-m",
+      "-o",
       "-p",
       "-q",
       "-s",
+      "-t",
       "-w"
     ],
     "posts list": [

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, signed in with an Ampost account or an Ampost API key.
 metadata:
   author: ampost
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Post to all my platforms

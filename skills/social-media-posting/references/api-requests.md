@@ -1,8 +1,8 @@
-# API requests for what the CLI has no flag for
+# API requests for what the CLI has no command for
 
-`ampost post` sends one text to every platform. A different text per platform, a thread, YouTube's
-required `madeForKids`, an Instagram Reel's settings or a Pinterest board need the post as JSON. Send
-it to the Ampost API with Node, which the skill already needs, and the same `AMPOST_API_KEY`.
+`ampost post` sets every post field, platform options included (`-o`, `--options-file`, `-t`). Some
+endpoints have no CLI command yet (the platform rules, the queue, an account's board). Call them, or
+send a whole post as JSON, with Node, which the skill already needs, and the same `AMPOST_API_KEY`.
 
 ## The request
 

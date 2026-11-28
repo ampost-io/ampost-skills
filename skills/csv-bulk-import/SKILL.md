@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, and the CSV as a file the agent can read or text the user pastes.
 metadata:
   author: ampost
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # CSV bulk import

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- `social-media-posting` sets platform options, threads and media fit with `ampost-cli` 0.2.0 flags
+  (`-o youtube.madeForKids=false`, `-t`, `--media-fit`) instead of a hand-written API request; YouTube
+  videos now go through the CLI too.
+
 ## 0.2.0
 
 - New skill `social-media-posting` for skills.sh and ClawHub: posts, schedules, imports CSVs,

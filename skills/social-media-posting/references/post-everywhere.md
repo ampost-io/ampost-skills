@@ -23,9 +23,9 @@ platform. Check it with `--dry-run` before it is created.
    `targets[].errors` with its platform. Fix what you can (shorter text, media count) and check again.
    Show `warnings` and `mediaConversion` (what Ampost will convert); they do not block the post.
 4. **Adapt per platform when needed.** If the text is too long for one platform, or a platform needs
-   an option (YouTube `madeForKids`, an Instagram Reel, a Pinterest board), write the post as JSON
-   with `options.<platform>.text` and the options, and send it with
-   [api-requests.md](api-requests.md). Rewrite a shortened text, do not cut it mid-sentence.
+   an option (YouTube `madeForKids`, an Instagram Reel, a Pinterest board), add
+   `-o <platform>.text="..."` and `-o <platform>.<option>=<value>` to the command, e.g.
+   `-o x.text="..." -o youtube.madeForKids=false`. Rewrite a shortened text, do not cut it mid-sentence.
    Platforms that need media (Instagram, Pinterest, YouTube) are left out of a text-only post: say so.
 5. **Confirm.** Show a short preview per platform: account, text, media, and when it publishes.
 6. **Create.** The same command without `--dry-run`, with `--idempotency-key <new UUID>`, and:
