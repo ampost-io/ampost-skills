@@ -22,7 +22,7 @@ clawhub install social-media-posting                                  # ClawHub,
 
 Then give the agent an [API key](https://ampost.io/app/settings/api-keys?ref=github) in
 `AMPOST_API_KEY`, and connect your social accounts in the [dashboard](https://ampost.io/app?ref=github).
-The skill runs `npx ampost-cli` (Node.js 18 or later) for posting, scheduling, CSV import, account
+The skill runs `npx ampost-cli@0.2.0` (a pinned version, Node.js 18 or later) for posting, scheduling, CSV import, account
 checks and analytics, and Node's `fetch` for the few platform options the CLI has no flag for
 (YouTube's `madeForKids`, a text per platform, threads). Its `references/` hold one page per task:
 the same seven tasks as the plugin's skills.
@@ -145,7 +145,7 @@ under MIT-0:
 ```bash
 npm run build:clawhub
 clawhub skill publish dist/clawhub/social-media-posting --slug social-media-posting \
-  --name "Ampost: post to Instagram, YouTube, Threads + 6 more" --owner ampost --version 0.2.0 --dry-run
+  --name "Ampost: post to Instagram, YouTube, Threads + 6 more" --owner ampost --version 0.2.2 --categories communication --dry-run
 ```
 
 Run it again without `--dry-run` to publish.

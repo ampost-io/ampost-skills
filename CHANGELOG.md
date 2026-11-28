@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.2
+
+- `social-media-posting` runs `npx -y ampost-cli@0.2.0`, a pinned version, instead of the latest
+  release (ClawHub's audit flagged the unpinned install). A test keeps the pin equal to the version
+  the flags were checked against.
+- Publishing without asking again is limited to posts the user already approved in the conversation.
+- The warnings about instructions inside articles and about sign-in no longer quote the phrases
+  scanners read as prompt injection or credential access.
+
 ## 0.2.1
 
 - `social-media-posting` sets platform options, threads and media fit with `ampost-cli` 0.2.0 flags

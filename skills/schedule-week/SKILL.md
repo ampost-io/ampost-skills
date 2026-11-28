@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent. Scheduling and queues need a paid Ampost plan.
 metadata:
   author: ampost
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Schedule a week of content into the queue

@@ -230,6 +230,19 @@ test(`${UMBRELLA}: declares what ClawHub checks: the key and the binaries it run
   assert.ok(!/\bcurl\b|\bwget\b|\bjq\b|\bpython/.test(text), "the skill runs only node and npx");
 });
 
+test(`${UMBRELLA}: runs ampost-cli only at the exact version its flags were checked against`, () => {
+  // ClawScan flags an unpinned `npx ampost-cli` as a supply-chain risk.
+  const version = readJson("test/cli-commands.json").source.match(/^ampost-cli (\d+\.\d+\.\d+) --help$/)?.[1];
+  assert.ok(version, "test/cli-commands.json names the CLI version");
+  const text = [read(`skills/${UMBRELLA}/SKILL.md`), read("README.md")].join("\n");
+  const uses = [...text.matchAll(/ampost-cli(@[^\s`)]*)?(?=[\s`)])/g)].filter(([, at], i, all) => {
+    const before = text.slice(Math.max(0, all[i].index - 25), all[i].index);
+    return /npx(?: -y)?\s+$|npm install -g\s+$/.test(before);
+  });
+  assert.ok(uses.length >= 2);
+  for (const [use, at] of uses) assert.equal(at, `@${version}`, `${use} must be ampost-cli@${version}`);
+});
+
 test(`${UMBRELLA}: every ampost command and flag it uses exists in the CLI`, () => {
   const commands = Object.keys(cli).sort((a, b) => b.length - a.length);
   const text = skillText(UMBRELLA);

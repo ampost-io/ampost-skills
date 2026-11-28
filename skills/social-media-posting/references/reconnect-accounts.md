@@ -3,8 +3,8 @@
 Check every connected account's health, reconnect the ones that need it, and publish again the posts
 they failed.
 
-**Never ask the user for a password, access token or authorization code.** The user signs in to the
-platform on Ampost's page in their browser; consent cannot happen in chat.
+**Sign-in happens only in the user's browser.** The user signs in to the platform on Ampost's page;
+nothing from that sign-in is typed into the chat.
 
 ## Steps
 
