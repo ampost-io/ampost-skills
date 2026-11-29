@@ -262,6 +262,18 @@
       "required": []
     },
     {
+      "name": "posts_approve",
+      "scope": "posts:write",
+      "readOnly": false,
+      "arguments": [
+        "idempotencyKey",
+        "postId"
+      ],
+      "required": [
+        "postId"
+      ]
+    },
+    {
       "name": "posts_create",
       "scope": "posts:write",
       "readOnly": false,
@@ -338,6 +350,7 @@
       "scope": "posts:read",
       "readOnly": true,
       "arguments": [
+        "approvalStatus",
         "limit",
         "offset",
         "platform",
@@ -360,6 +373,19 @@
       ]
     },
     {
+      "name": "posts_reject",
+      "scope": "posts:write",
+      "readOnly": false,
+      "arguments": [
+        "postId",
+        "reason"
+      ],
+      "required": [
+        "postId",
+        "reason"
+      ]
+    },
+    {
       "name": "posts_retry",
       "scope": "posts:write",
       "readOnly": false,
@@ -367,6 +393,18 @@
         "accountIds",
         "idempotencyKey",
         "postId"
+      ],
+      "required": [
+        "postId"
+      ]
+    },
+    {
+      "name": "posts_submit",
+      "scope": "posts:write",
+      "readOnly": false,
+      "arguments": [
+        "postId",
+        "proposedFor"
       ],
       "required": [
         "postId"
