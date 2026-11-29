@@ -562,6 +562,13 @@
       "required": [
         "webhookId"
       ]
+    },
+    {
+      "name": "workspace_get",
+      "scope": null,
+      "readOnly": true,
+      "arguments": [],
+      "required": []
     }
   ],
   "platformOptions": {
