@@ -21,7 +21,9 @@ week's posts and queues them.
   `mcp__plugin_ampost_ampost__queue_get`; match on the end of the name. If they are missing, point
   the user to https://ampost.io/docs/mcp/install?ref=github.
 - Take every limit from `platforms_list`, never from memory.
-- An Ampost error is `{ "error": { "code", "message", "details" } }`. Show `message` as it is.
+- An Ampost error is `{ "error": { "code", "message", "details", "report" } }`. Show `message` as it is.
+  When `error.report` is present, offer the user to report it with `feedback_submit` (CLI/REST:
+  `POST /api/feedback`), including the request and its `X-Request-Id`.
   `UPGRADE_REQUIRED` means the plan has no scheduling or queues; say so and offer drafts instead.
 
 ## Steps

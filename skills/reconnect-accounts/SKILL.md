@@ -22,7 +22,9 @@ they failed.
   sign-in or key lacks `accounts:write`.
 - **Never ask the user for a password, access token or authorization code.** The user signs in to the
   platform on Ampost's page in their browser; consent cannot happen in chat.
-- An Ampost error is `{ "error": { "code", "message", "details" } }`. Show `message` as it is.
+- An Ampost error is `{ "error": { "code", "message", "details", "report" } }`. Show `message` as it is.
+  When `error.report` is present, offer the user to report it with `feedback_submit` (CLI/REST:
+  `POST /api/feedback`), including the request and its `X-Request-Id`.
 
 ## Steps
 
@@ -48,9 +50,9 @@ they failed.
      `ACCOUNT_MISMATCH` and changes nothing.
 4. **Wait for the result.** Call `accounts_connect_status` with the request's id every 2-5 seconds until
    the status is `connected`, `failed` or `expired`. On `failed` or `expired`, show `error.message` as
-   it is. `SUPERSEDED` means a newer request replaced this one; follow the newer one. `USER_CANCELLED`
-   means the user declined; ask if they want to try again. For a lost or closed page, call
-   `accounts_connect` again.
+   it is. If `error.report` is present, offer to report it the same way. `SUPERSEDED` means a newer
+   request replaced this one; follow the newer one. `USER_CANCELLED` means the user declined; ask if
+   they want to try again. For a lost or closed page, call `accounts_connect` again.
 5. **Check again.** `accounts_get` with the account's id: `health.canPost` should be true now.
 6. **Publish what failed.** `posts_list` with `status: "failed"` and then `status: "partial"` lists
    posts some accounts did not publish. For each post with a `platformPosts` entry of the reconnected

@@ -19,7 +19,9 @@ Post one video to several short-video platforms, each with its own caption and s
   e.g. `mcp__plugin_ampost_ampost__posts_create`; match on the end of the name. If they are missing,
   point the user to https://ampost.io/docs/mcp/install?ref=github.
 - Take every limit from `platforms_list`, never from memory.
-- An Ampost error is `{ "error": { "code", "message", "details" } }`. Show `message` as it is.
+- An Ampost error is `{ "error": { "code", "message", "details", "report" } }`. Show `message` as it is.
+  When `error.report` is present, offer the user to report it with `feedback_submit` (CLI/REST:
+  `POST /api/feedback`), including the request and its `X-Request-Id`.
 - Publishing is public. Get the user's go-ahead on the final preview before `posts_create`.
 
 ## How each platform takes the video

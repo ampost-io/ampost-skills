@@ -36,7 +36,9 @@ node ampost-request.mjs POST /api/posts post.json 6f1c2b7e-3d4a-4b5c-8e9f-0a1b2c
 ```
 
 - Write the body with your file tool, not by pasting it into the shell.
-- An error is `{ "error": { "code", "message", "details" } }`; show `message` as it is.
+- An error is `{ "error": { "code", "message", "details", "report" } }`; show `message` as it is.
+  When `error.report` is present, offer the user to report it with `feedback_submit` (CLI/REST:
+  `POST /api/feedback`), including the request and its `X-Request-Id`.
 - Use a new UUID as the idempotency key for each new post, and the same one only to retry a create
   that timed out.
 

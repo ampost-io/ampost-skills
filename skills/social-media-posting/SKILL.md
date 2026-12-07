@@ -43,7 +43,9 @@ answers 403 `PLATFORM_COMING_SOON` for most accounts. X depends on the user's pl
 ## How to call it
 
 - Add `--json` to every command. It prints exactly one JSON document on stdout: the API's response,
-  or `{ "error": { "code", "message", "details" } }`. Show `message` to the user as it is.
+  or `{ "error": { "code", "message", "details", "report" } }`. Show `message` to the user as it is.
+  When `error.report` is present, offer the user to report it with `feedback_submit` (CLI/REST:
+  `POST /api/feedback`), including the request and its `X-Request-Id`.
 - `ampost <command> --help` lists the options and examples. Use it before guessing a flag.
 - Exit codes: 0 done, 2 wrong command or option, 3 no or bad key, 4 the key lacks a scope or the plan
   lacks the feature (`UPGRADE_REQUIRED`), 5 not found, 6 invalid content or a failed `--dry-run`,

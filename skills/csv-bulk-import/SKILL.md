@@ -21,7 +21,9 @@ creates nothing.
 - Read the row limit per plan and the hourly import limit from the `posts_import_csv` tool
   description; do not assume them. A dry run and an import each use one token per row of the hourly
   limit. A file with more rows than are left fails with 429 `RATE_LIMITED` and creates nothing.
-- An Ampost error is `{ "error": { "code", "message", "details" } }`. Show `message` as it is.
+- An Ampost error is `{ "error": { "code", "message", "details", "report" } }`. Show `message` as it is.
+  When `error.report` is present, offer the user to report it with `feedback_submit` (CLI/REST:
+  `POST /api/feedback`), including the request and its `X-Request-Id`.
 
 ## Columns
 

@@ -20,8 +20,10 @@ platform. Check the post with `posts_validate` before `posts_create`.
   the name. If no Ampost tools are available, stop and point the user to
   https://ampost.io/docs/mcp/install?ref=github to connect `https://api.ampost.io/mcp`.
 - Never assume platform limits from memory. Every limit and option below comes from `platforms_list`.
-- An Ampost error is `{ "error": { "code", "message", "details" } }`. Show `message` to the user as
-  it is. `INSUFFICIENT_SCOPE` means the sign-in or key lacks the access in `details.requiredScope`;
+- An Ampost error is `{ "error": { "code", "message", "details", "report" } }`. Show `message` to the
+  user as it is. When `error.report` is present, offer the user to report it with `feedback_submit`
+  (CLI/REST: `POST /api/feedback`), including the request and its `X-Request-Id`.
+  `INSUFFICIENT_SCOPE` means the sign-in or key lacks the access in `details.requiredScope`;
   `UPGRADE_REQUIRED` means the user's plan lacks the feature. Neither is fixed by retrying.
 - Publishing is visible to the public. Get the user's explicit go-ahead on the final preview before
   `posts_create`, unless they already said to post without asking.
