@@ -41,6 +41,7 @@ nothing from that sign-in is typed into the chat.
 
 ## Edge cases
 
-- **Free plan, account used by another workspace:** `SOCIAL_ACCOUNT_IN_USE`. A paid plan can connect it.
+- **Free plan, account used by another Ampost account** (or disconnected there less than 30 days ago):
+  `SOCIAL_ACCOUNT_IN_USE`. A reconnect within the same Ampost account is always allowed; a paid plan can connect it.
 - **Instagram and Threads** have no revoke endpoint. After a disconnect
   (`ampost accounts disconnect <id>`) the user removes Ampost in the platform's own settings.
