@@ -47,4 +47,5 @@ platform. Check it with `--dry-run` before it is created.
 - **Pinterest:** a Pin goes to the account's default board. Without one the post fails; the user
   picks it in the dashboard, or see [reconnect-accounts](reconnect-accounts.md).
 - **X** is on every plan and metered in X units; on Free the user confirms their email first (until
-  then the X result fails with `PLAN_REQUIRED`). Post to the other platforms and say so.
+  then the X result fails with `PLAN_REQUIRED`, and connecting X with `UPGRADE_REQUIRED`). Post to
+  the other platforms and tell the user to confirm their email.

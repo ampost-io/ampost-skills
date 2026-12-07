@@ -54,5 +54,6 @@ An article as a thread on Bluesky and a single post on Threads, saved as a draft
 
 - **Paywalled or empty page:** ask the user for the text instead of guessing.
 - **X** is on every plan; on Free the user confirms their email first (until then X fails with
-  `PLAN_REQUIRED`). Leave X out and say why.
+  `PLAN_REQUIRED`, and connecting X with `UPGRADE_REQUIRED`). Leave X out and say why: the user
+  confirms their email.
 - **Many articles at once:** one post per article, or a CSV ([csv-bulk-import](csv-bulk-import.md)).

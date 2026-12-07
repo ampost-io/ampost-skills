@@ -76,5 +76,6 @@ An article promoted as a thread on X and Bluesky and a single post on Threads, s
 
 - **Paywalled or empty page**: ask the user for the text instead of guessing.
 - **X** is on every plan and metered in X units. On Free the user confirms their email first; until
-  then the X result fails with `PLAN_REQUIRED`. Leave X out and say why.
+  then the X result fails with `PLAN_REQUIRED` (and connecting X with `UPGRADE_REQUIRED`). Leave X
+  out and say why: the user confirms their email, then X works.
 - **Many articles at once**: create one post per article, or use the `csv-bulk-import` skill.

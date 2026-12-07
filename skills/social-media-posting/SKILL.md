@@ -107,7 +107,8 @@ Read the reference file for the user's task before you start:
   (lengths, media, options) are in [the docs](https://ampost.io/docs?ref=skills-sh#platforms) and in
   `GET /api/platforms` ([references/api-requests.md](references/api-requests.md)).
 - **X** is on every plan and metered in X units. On Free the user confirms their email first; until
-  then the X result fails with `PLAN_REQUIRED`: leave X out and say so. List X last.
+  then the X result fails with `PLAN_REQUIRED` (and connecting X with `UPGRADE_REQUIRED`): leave X
+  out and tell the user to confirm their email. List X last.
 - **LinkedIn and TikTok** are coming soon. Do not offer them; if the user asks, say they are coming
   soon to Ampost.
 
