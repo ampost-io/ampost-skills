@@ -106,8 +106,8 @@ Read the reference file for the user's task before you start:
 - Never state a platform limit from memory. `--dry-run` checks every limit, and the platform rules
   (lengths, media, options) are in [the docs](https://ampost.io/docs?ref=skills-sh#platforms) and in
   `GET /api/platforms` ([references/api-requests.md](references/api-requests.md)).
-- **X** depends on the user's plan and is metered. Exit code 4 with `UPGRADE_REQUIRED` means the plan
-  has no X: leave X out and say so. List X last.
+- **X** is on every plan and metered in X units. On Free the user confirms their email first; until
+  then the X result fails with `PLAN_REQUIRED`: leave X out and say so. List X last.
 - **LinkedIn and TikTok** are coming soon. Do not offer them; if the user asks, say they are coming
   soon to Ampost.
 

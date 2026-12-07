@@ -75,6 +75,6 @@ An article promoted as a thread on X and Bluesky and a single post on Threads, s
 ## Edge cases
 
 - **Paywalled or empty page**: ask the user for the text instead of guessing.
-- **X** needs a Max or Scale plan and is metered. `UPGRADE_REQUIRED` means the plan has no X; leave
-  X out.
+- **X** is on every plan and metered in X units. On Free the user confirms their email first; until
+  then the X result fails with `PLAN_REQUIRED`. Leave X out and say why.
 - **Many articles at once**: create one post per article, or use the `csv-bulk-import` skill.
