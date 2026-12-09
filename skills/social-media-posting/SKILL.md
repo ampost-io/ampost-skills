@@ -108,7 +108,10 @@ Read the reference file for the user's task before you start:
   `GET /api/platforms` ([references/api-requests.md](references/api-requests.md)).
 - **X** is on every plan and metered in X units. On Free the user confirms their email first; until
   then the X result fails with `PLAN_REQUIRED` (and connecting X with `UPGRADE_REQUIRED`): leave X
-  out and tell the user to confirm their email. List X last.
+  out and tell the user to confirm their email. List X last. An X post costs 1 unit, 13 with a link
+  (bare domains count), +1 per image and per alt text; Free has 15 per 30 days. `X_UNITS_INSUFFICIENT`
+  means the post does not fit: tell the user the cost from `details`, and offer to drop the link or
+  wait for `resetsAt`, or to upgrade.
 - **LinkedIn and TikTok** are coming soon. Do not offer them; if the user asks, say they are coming
   soon to Ampost.
 
