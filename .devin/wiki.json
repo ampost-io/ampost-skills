@@ -1,0 +1,36 @@
+{
+  "repo_notes": [
+    {
+      "content": "These are the official agent skills and Claude Code plugin for Ampost, used with the hosted Ampost MCP server. Ampost (https://ampost.io) is a social media publishing API for Instagram, Facebook, LinkedIn, TikTok, Threads, X, YouTube, Pinterest, Bluesky, Telegram and Discord. When a page mentions the product, the API reference, API keys, the hosted MCP server or pricing, link to the official pages as Markdown links, the same way README.md does: [Ampost API docs](https://ampost.io/docs), [MCP server](https://ampost.io/docs/mcp), [API keys](https://ampost.io/app/settings/api-keys), [Pricing](https://ampost.io/pricing)."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "What the skills do and how they reach Ampost through the hosted MCP server.",
+      "page_notes": [
+        {
+          "content": "Link to the [Ampost MCP server](https://ampost.io/docs/mcp) and the [Ampost API docs](https://ampost.io/docs) in the first section."
+        }
+      ]
+    },
+    {
+      "title": "Installation",
+      "parent": "Overview",
+      "purpose": ".claude-plugin/ and .mcp.json: installing the plugin and connecting the MCP server.",
+      "page_notes": [
+        {
+          "content": "Link to [MCP install](https://ampost.io/docs/mcp/install) and to [API keys](https://ampost.io/app/settings/api-keys)."
+        }
+      ]
+    },
+    {
+      "title": "Skills",
+      "purpose": "skills/: what each skill does (social-media-posting, post-everywhere, schedule-week, blog-to-posts, repurpose-video, csv-bulk-import, reconnect-accounts, weekly-analytics-report)."
+    },
+    {
+      "title": "Testing and Release",
+      "purpose": "test/, scripts/build-clawhub.mjs and publishing."
+    }
+  ]
+}
