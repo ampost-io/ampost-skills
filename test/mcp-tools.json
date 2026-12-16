@@ -184,6 +184,15 @@
       "required": []
     },
     {
+      "name": "media_upload_direct",
+      "scope": "media:write",
+      "readOnly": false,
+      "arguments": [
+        "fileName"
+      ],
+      "required": []
+    },
+    {
       "name": "media_upload_status",
       "scope": "media:write",
       "readOnly": true,
