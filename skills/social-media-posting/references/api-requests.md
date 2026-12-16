@@ -59,9 +59,11 @@ node ampost-request.mjs POST /api/posts post.json 6f1c2b7e-3d4a-4b5c-8e9f-0a1b2c
   another set (`ampost platform-sets list --json`).
 - `text`, and `options.<platform>.text` where one platform needs a shorter or different version.
 - `media`: `[{ "url": "https://...", "type": "image" | "video", "altText": "..." }]` for public https
-  URLs. For a file on the user's device, `POST /api/media/uploads` with `{ "fileName": "clip.mp4" }`,
-  give the user `uploadPageUrl` to upload it in their browser, then `GET /api/media/uploads/<id>`
-  every 3-5 seconds until `status` is `completed`, and put its `files` into `media` unchanged.
+  URLs. For a file you have, `POST /api/media/uploads/direct` with `{ "fileName": "clip.mp4" }` and
+  PUT the file to its `uploadUrl` with the given headers, without asking the user. For a file only on
+  the user's device, `POST /api/media/uploads` and give the user `uploadPageUrl`. Then
+  `GET /api/media/uploads/<id>` every 3-5 seconds until `status` is `completed`, and put its `files`
+  into `media` unchanged.
 - `linkUrl`, `options.<platform>.firstComment`, `options.<platform>.thread` (`[{ "text": "..." }]`):
   only where the platform supports them, and not a first comment and a thread on one platform.
 - When: `"publishNow": true`, `"scheduledFor": "2026-12-01T09:00:00+01:00"`, `"useQueue": true` (one

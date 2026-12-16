@@ -33,7 +33,7 @@ Post one video to several short-video platforms, each with its own caption and s
   or square video up to 3 minutes becomes a Short, a horizontal one a regular video.
   `options.youtube.title` is the title, the text is the description, and
   `options.youtube.madeForKids` (true or false) is required: ask the user.
-- **TikTok**: the video must be uploaded through Ampost (`media_upload_create`), so it carries the
+- **TikTok**: the video must be uploaded through Ampost (`media_upload_direct` or `media_upload_create`), so it carries the
   width, height and duration TikTok needs. `options.tiktok.privacyLevel` is required and must be one of the TikTok account's `platformMetadata.privacyLevelOptions`, chosen
   by the user. Show "By posting, you agree to TikTok's Music Usage Confirmation" and set
   `consent: true` only after the user agrees. Comments, Duet and Stitch stay off unless the user turns
@@ -43,9 +43,10 @@ Post one video to several short-video platforms, each with its own caption and s
 ## Steps
 
 1. **Get the video.** A public https URL goes straight into `media` as `{ "url", "type": "video" }`.
-   A file on the user's device: call `media_upload_create`, give the user `uploadPageUrl` (or PUT the
-   file to `uploadUrl`), poll `media_upload_status` every 3-5 seconds until `completed`, and use its
-   `files` unchanged. They carry `durationSeconds`, `width` and `height`.
+   A file you have yourself: call `media_upload_direct` and PUT it to `uploadUrl` with the given
+   headers, without asking the user anything. A file only on the user's device: call
+   `media_upload_create` and give the user `uploadPageUrl`. Then poll `media_upload_status` every 3-5
+   seconds until `completed`, and use its `files` unchanged. They carry `durationSeconds`, `width` and `height`.
 2. **Pick the accounts.** `accounts_list`; keep the accounts on the chosen platforms whose
    `health.canPost` is true.
 3. **Check the video against the rules.** Call `platforms_list`. For each platform compare the video

@@ -2,7 +2,7 @@
 name: social-media-posting
 description: Post, schedule and cross-post text, images and video (Reels, Shorts, TikTok) to Instagram, TikTok, YouTube, Threads, Facebook, Pinterest, Bluesky, Telegram, Discord and X (X depends on plan) from your agent with Ampost, checked against each platform's rules first. Use when the user asks to post, schedule, cross-post, repurpose a video or a blog post, import posts from a CSV, fix connected accounts, or report on social media.
 license: MIT
-compatibility: Needs Node.js 18 or later (npx runs ampost-cli@0.2.0, a fixed version, from npm) and an Ampost API key in AMPOST_API_KEY. The hosted Ampost MCP server is optional.
+compatibility: Needs Node.js 18 or later (npx runs ampost-cli@0.2.1, a fixed version, from npm) and an Ampost API key in AMPOST_API_KEY. The hosted Ampost MCP server is optional.
 metadata:
   author: ampost
   version: "0.2.3"
@@ -35,9 +35,9 @@ answers 403 `PLATFORM_COMING_SOON` for most accounts. X depends on the user's pl
 2. **Accounts.** The user connects their social accounts in the
    [dashboard](https://ampost.io/app?ref=skills-sh). Connecting needs the user's browser; it cannot
    happen in chat.
-3. **The command.** Run `npx -y ampost-cli@0.2.0 <command>` (this exact version, the one this skill
+3. **The command.** Run `npx -y ampost-cli@0.2.1 <command>` (this exact version, the one this skill
    was tested with), or `ampost <command>` if the user installed it with
-   `npm install -g ampost-cli@0.2.0`. Below, `ampost` means either.
+   `npm install -g ampost-cli@0.2.1`. Below, `ampost` means either.
 4. **Check it:** `ampost accounts list --json`. Exit code 3 means no key or a refused key.
 
 ## How to call it

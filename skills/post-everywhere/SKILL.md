@@ -50,9 +50,10 @@ platform. Check the post with `posts_validate` before `posts_create`.
 4. **Adapt the text.** Keep `text` for the platforms it fits. Where it is longer than `text.maxLength`,
    write a shorter version in `options.<platform>.text`. Rewrite it, do not cut it mid-sentence. Drop
    platforms where `media.required` is true and the post has no media, and tell the user.
-5. **Media from the user's device.** Call `media_upload_create`, give the user `uploadPageUrl` (or
-   PUT the file to `uploadUrl` if you have it), then poll `media_upload_status` every 3-5 seconds until
-   `completed`. Put its `files` into `media` unchanged.
+5. **Local media.** A file you have yourself: call `media_upload_direct` and PUT it to `uploadUrl`
+   with the given headers; never ask the user to open anything. A file only on the user's device: call
+   `media_upload_create` and give the user `uploadPageUrl`. Either way, poll `media_upload_status`
+   every 3-5 seconds until `completed`, and put its `files` into `media` unchanged.
 6. **Validate.** Call `posts_validate` with the same arguments `posts_create` will get. Show each
    error in `errors` and `targets[].errors` with its platform and message. Fix what you can (text
    length, media count, options) and validate again. Show `warnings` and `mediaConversion` (what

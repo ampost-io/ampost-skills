@@ -87,5 +87,6 @@ The second row has no `scheduledFor` and no `useQueue`, so it becomes a draft.
 - **Large file**: split it into files under the plan's row limit and import them one after another.
 - **TikTok rows** need `tiktok_privacyLevel` and `tiktok_consent` = `true` (after the user agrees to
   TikTok's Music Usage Confirmation) unless `tiktok_inboxDraft` is `true`, and their media must be
-  files uploaded to Ampost (`media_upload_create`).
+  files uploaded to Ampost (`media_upload_direct` for files you have, `media_upload_create` for the
+  user's).
 - **Queued rows** need a queue with slots in their platform set (`queue_get`).
