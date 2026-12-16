@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.5
+
+- Schedule a week asks the user to approve the list before it creates the posts, and posting asks
+  when to publish unless the user said (ClawHub's scan).
+
 ## 0.2.4
 
 - Local media: a file the agent has goes through `media_upload_direct` (only files the user chose

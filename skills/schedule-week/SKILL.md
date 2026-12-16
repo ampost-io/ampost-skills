@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent. Scheduling and queues need a paid Ampost plan.
 metadata:
   author: ampost
-  version: "0.2.4"
+  version: "0.2.5"
 ---
 
 # Schedule a week of content into the queue
@@ -49,7 +49,7 @@ week's posts and queues them.
 7. **Validate each post** with `posts_validate` and `useQueue: true`. Fix and validate again until every
    post is `valid`. Each check shows the next free slot as it is now, so all of them show the same
    slot until the posts are created.
-8. **Create them in order.** Call `posts_create` with `useQueue: true` and a new UUID as
+8. **Create them in order, after the user approves the list.** Call `posts_create` with `useQueue: true` and a new UUID as
    `idempotencyKey` for each post, one after another, so each takes the next free slot. Reuse a key
    only to retry a call that timed out.
 9. **Report** a table: date and time (`scheduledFor`, shown in the queue's time zone), platforms and the
