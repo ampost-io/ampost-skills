@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, and the video as a public https URL or a file the user can upload.
 metadata:
   author: ampost
-  version: "0.2.3"
+  version: "0.2.4"
 ---
 
 # Repurpose a video for Reels and Shorts
@@ -43,8 +43,9 @@ Post one video to several short-video platforms, each with its own caption and s
 ## Steps
 
 1. **Get the video.** A public https URL goes straight into `media` as `{ "url", "type": "video" }`.
-   A file you have yourself: call `media_upload_direct` and PUT it to `uploadUrl` with the given
-   headers, without asking the user anything. A file only on the user's device: call
+   The video the user chose, in your workspace: call `media_upload_direct` and PUT it to `uploadUrl`
+   with the given headers; the user does not have to open an upload page. A file only on the user's
+   device: call
    `media_upload_create` and give the user `uploadPageUrl`. Then poll `media_upload_status` every 3-5
    seconds until `completed`, and use its `files` unchanged. They carry `durationSeconds`, `width` and `height`.
 2. **Pick the accounts.** `accounts_list`; keep the accounts on the chosen platforms whose

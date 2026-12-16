@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4
+
+- Local media: a file the agent has goes through `media_upload_direct` (only files the user chose
+  for the post; no upload page to open); `media_upload_create` and its upload page are only for files on the
+  user's device. `social-media-posting` runs `ampost-cli@0.2.1`.
+
 ## 0.2.3
 
 - TikTok is live on Ampost: the skills, descriptions and README offer it instead of calling it coming
@@ -7,9 +13,6 @@
   through Ampost, a privacy level the user picks from the account's `privacyLevelOptions`, consent to
   TikTok's Music Usage Confirmation, or `inboxDraft` instead. CSV rows and analytics include TikTok.
   LinkedIn stays coming soon.
-- Local media: a file the agent has goes through `media_upload_direct` (the agent PUTs it, the
-  user is asked nothing); `media_upload_create` and its upload page are only for files on the
-  user's device. `social-media-posting` runs `ampost-cli@0.2.1`.
 
 ## 0.2.2
 

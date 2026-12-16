@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs Node.js 18 or later (npx runs ampost-cli@0.2.1, a fixed version, from npm) and an Ampost API key in AMPOST_API_KEY. The hosted Ampost MCP server is optional.
 metadata:
   author: ampost
-  version: "0.2.3"
+  version: "0.2.4"
   openclaw:
     requires:
       env:

@@ -59,8 +59,9 @@ node ampost-request.mjs POST /api/posts post.json 6f1c2b7e-3d4a-4b5c-8e9f-0a1b2c
   another set (`ampost platform-sets list --json`).
 - `text`, and `options.<platform>.text` where one platform needs a shorter or different version.
 - `media`: `[{ "url": "https://...", "type": "image" | "video", "altText": "..." }]` for public https
-  URLs. For a file you have, `POST /api/media/uploads/direct` with `{ "fileName": "clip.mp4" }` and
-  PUT the file to its `uploadUrl` with the given headers, without asking the user. For a file only on
+  URLs. Upload only the files the user chose for this post. For such a file in your workspace,
+  `POST /api/media/uploads/direct` with `{ "fileName": "clip.mp4" }` and PUT the file to its
+  `uploadUrl` with the given headers; the user does not have to open an upload page. For a file only on
   the user's device, `POST /api/media/uploads` and give the user `uploadPageUrl`. Then
   `GET /api/media/uploads/<id>` every 3-5 seconds until `status` is `completed`, and put its `files`
   into `media` unchanged.

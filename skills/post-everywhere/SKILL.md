@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, signed in with an Ampost account or an Ampost API key.
 metadata:
   author: ampost
-  version: "0.2.3"
+  version: "0.2.4"
 ---
 
 # Post to all my platforms
@@ -50,8 +50,9 @@ platform. Check the post with `posts_validate` before `posts_create`.
 4. **Adapt the text.** Keep `text` for the platforms it fits. Where it is longer than `text.maxLength`,
    write a shorter version in `options.<platform>.text`. Rewrite it, do not cut it mid-sentence. Drop
    platforms where `media.required` is true and the post has no media, and tell the user.
-5. **Local media.** A file you have yourself: call `media_upload_direct` and PUT it to `uploadUrl`
-   with the given headers; never ask the user to open anything. A file only on the user's device: call
+5. **Local media.** Upload only the files the user chose for this post. Such a file in your
+   workspace: call `media_upload_direct` and PUT it to `uploadUrl` with the given headers; the user
+   does not have to open an upload page. A file only on the user's device: call
    `media_upload_create` and give the user `uploadPageUrl`. Either way, poll `media_upload_status`
    every 3-5 seconds until `completed`, and put its `files` into `media` unchanged.
 6. **Validate.** Call `posts_validate` with the same arguments `posts_create` will get. Show each
