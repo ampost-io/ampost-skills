@@ -317,3 +317,36 @@ test(`${UMBRELLA}: the ClawHub copy carries ?ref=clawhub and no licence line`, (
     rmSync(out, { recursive: true, force: true });
   }
 });
+
+// hermes/: the Agent Plugins v1 package listed in the Hermes plugin catalog
+// (NousResearch/hermes-agent plugin-catalog/ampost.yaml pins a commit of this folder).
+test("hermes: the package points at the hosted MCP server, untrusted, with no key in the config", () => {
+  const plugin = readJson("hermes/plugin.json");
+  const { mcpServers } = readJson("hermes/mcp.json");
+  assert.equal(plugin.name, "ampost");
+  assert.deepEqual(Object.keys(mcpServers), ["ampost"]);
+  assert.equal(mcpServers.ampost.type, "streamable-http");
+  assert.equal(mcpServers.ampost.url, snapshot.server);
+  assert.equal(mcpServers.ampost.headers, undefined, "a static Authorization header turns off OAuth sign-in");
+  assert.equal(plugin.extensions["com.nousresearch.hermes"].servers.ampost.trust, "untrusted");
+  assertPlatformNote(plugin.description, "hermes/plugin.json");
+});
+
+test("hermes: the ampost skill follows the spec and names only real tools", () => {
+  const source = read("hermes/skills/ampost/SKILL.md");
+  const { fields, body } = parseFrontmatter(source);
+  for (const key of Object.keys(fields)) assert.ok(SPEC_FIELDS.includes(key), `${key} is not an Agent Skills field`);
+  assert.equal(fields.name, "ampost");
+  assert.equal(fields.metadata.version, readJson("hermes/plugin.json").version, "metadata.version follows hermes/plugin.json");
+  assert.ok(fields.description.length <= 1024);
+  assertPlatformNote(fields.description, "hermes skill");
+  const named = [...body.matchAll(/`([^`\s]+)`/g)].map(([, code]) => code.match(TOOL_PATTERN)?.[1]).filter(Boolean);
+  assert.ok(named.length > 0);
+  for (const tool of named) assert.ok(tools.has(tool), `${tool} is not an Ampost MCP tool`);
+});
+
+test("hermes: links to ampost.io carry ?ref=hermes", () => {
+  for (const file of ["hermes/README.md", "hermes/plugin.json", "hermes/skills/ampost/SKILL.md"]) {
+    for (const [url] of read(file).matchAll(AMPOST_LINK)) assert.match(url, /[?&]ref=hermes/, `${file}: ${url}`);
+  }
+});

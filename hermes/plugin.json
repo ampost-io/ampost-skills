@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ampost",
+  "version": "1.0.0",
+  "description": "Publish, schedule and analyze social media posts on Instagram, Facebook, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram and Discord (X depends on plan; LinkedIn coming soon) through Ampost's hosted MCP server, with a workflow skill for connecting accounts, checking each platform's rules, validating before posting and reading results.",
+  "author": {
+    "name": "Ampost",
+    "email": "support@ampost.io",
+    "url": "https://ampost.io?ref=hermes"
+  },
+  "homepage": "https://ampost.io/docs/mcp?ref=hermes",
+  "repository": "https://github.com/ampost-io/ampost-skills",
+  "license": "MIT",
+  "keywords": ["ampost", "social-media", "publishing", "scheduling", "instagram", "tiktok", "youtube", "threads", "bluesky", "mcp"],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "ampost": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
