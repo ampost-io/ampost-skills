@@ -1,11 +1,11 @@
 ---
 name: social-media-posting
-description: Post, schedule and cross-post text, images and video (Reels, Shorts) to Instagram, YouTube, Threads, Facebook, Pinterest, Bluesky, Telegram, Discord and X (X depends on plan) from your agent with Ampost, checked against each platform's rules first. Use when the user asks to post, schedule, cross-post, repurpose a video or a blog post, import posts from a CSV, fix connected accounts, or report on social media.
+description: Post, schedule and cross-post text, images and video (Reels, Shorts, TikTok) to Instagram, TikTok, YouTube, Threads, Facebook, Pinterest, Bluesky, Telegram, Discord and X (X depends on plan) from your agent with Ampost, checked against each platform's rules first. Use when the user asks to post, schedule, cross-post, repurpose a video or a blog post, import posts from a CSV, fix connected accounts, or report on social media.
 license: MIT
 compatibility: Needs Node.js 18 or later (npx runs ampost-cli@0.2.0, a fixed version, from npm) and an Ampost API key in AMPOST_API_KEY. The hosted Ampost MCP server is optional.
 metadata:
   author: ampost
-  version: "0.2.2"
+  version: "0.2.3"
   openclaw:
     requires:
       env:
@@ -17,11 +17,11 @@ metadata:
     homepage: https://ampost.io/?ref=skills-sh
 ---
 
-# Ampost: post to Instagram, YouTube, Threads + 6 more
+# Ampost: post to Instagram, YouTube, Threads + 7 more
 
-[Ampost](https://ampost.io/?ref=skills-sh) publishes to Instagram, Facebook, Threads, YouTube,
-Pinterest, Bluesky, Telegram, Discord and X through one API. This skill drives it from the shell with
-the `ampost` command (npm package `ampost-cli`). LinkedIn and TikTok are coming soon: posting to them
+[Ampost](https://ampost.io/?ref=skills-sh) publishes to Instagram, Facebook, Threads, TikTok,
+YouTube, Pinterest, Bluesky, Telegram, Discord and X through one API. This skill drives it from the
+shell with the `ampost` command (npm package `ampost-cli`). LinkedIn is coming soon: posting to it
 answers 403 `PLATFORM_COMING_SOON` for most accounts. X depends on the user's plan.
 
 ## Setup
@@ -68,8 +68,8 @@ ampost post "We just shipped dark mode" -p threads,bluesky,facebook --dry-run --
 ampost post "We just shipped dark mode" -p threads,bluesky,facebook --idempotency-key 0b6c1e8a-4f0e-4d39-9a51-2b6f0c7d9e21 --wait --json
 ```
 
-- `-p` takes `instagram`, `facebook`, `threads`, `youtube`, `pinterest`, `bluesky`, `telegram`,
-  `discord` and `x` (or `twitter`), from the default platform set. `--platform-set <id>` picks
+- `-p` takes `instagram`, `facebook`, `threads`, `tiktok`, `youtube`, `pinterest`, `bluesky`,
+  `telegram`, `discord` and `x` (or `twitter`), from the default platform set. `--platform-set <id>` picks
   another set (`ampost platform-sets list --json`).
 - **When:** now (the default), `--schedule 2026-12-01T09:00:00+01:00` (ISO 8601 with an offset), `--queue`
   (the set's next free queue slot) or `--draft`.
@@ -112,8 +112,14 @@ Read the reference file for the user's task before you start:
   (bare domains count), +1 per image and per alt text; Free has 15 per 30 days. `X_UNITS_INSUFFICIENT`
   means the post does not fit: tell the user the cost from `details`, and offer to drop the link or
   wait for `resetsAt`, or to upgrade.
-- **LinkedIn and TikTok** are coming soon. Do not offer them; if the user asks, say they are coming
-  soon to Ampost.
+- **TikTok** takes a video or photos uploaded through Ampost (a local file with `-m`). Every post
+  needs `-o tiktok.privacyLevel=...`, one of the TikTok account's
+  `platformMetadata.privacyLevelOptions` (`ampost accounts list --json`), chosen by the user: there is
+  no default. Show the user "By posting, you agree to TikTok's Music Usage Confirmation" and add
+  `-o tiktok.consent=true` only after they agree. Comments, Duet and Stitch stay off unless the user
+  turns them on (`-o tiktok.disableComment=false`). `-o tiktok.inboxDraft=true` sends the video to
+  the creator's TikTok inbox to finish in the app instead, with no privacy level or consent.
+- **LinkedIn** is coming soon. Do not offer it; if the user asks, say it is coming soon to Ampost.
 
 ## Optional: the Ampost MCP server
 

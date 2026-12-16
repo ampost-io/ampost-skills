@@ -1,8 +1,8 @@
 # Ampost skills
 
 Post, schedule, repurpose and report on social media from your AI agent.
-[Ampost](https://ampost.io?ref=github) publishes to Instagram, Facebook, Threads, X, YouTube,
-Pinterest, Bluesky, Telegram and Discord (LinkedIn and TikTok are coming soon) through one API and
+[Ampost](https://ampost.io?ref=github) publishes to Instagram, Facebook, Threads, TikTok, X,
+YouTube, Pinterest, Bluesky, Telegram and Discord (LinkedIn is coming soon) through one API and
 one MCP server.
 
 This repo is a **Claude Code plugin marketplace**. Its plugin `ampost` adds the hosted Ampost MCP
@@ -70,7 +70,7 @@ In Claude Code, a skill runs on its own when your request matches it, or as a co
 | [`post-everywhere`](skills/post-everywhere/SKILL.md) | Posts one message to all your connected accounts. Reads each platform's rules, writes shorter text where needed, checks the post with `posts_validate`, then publishes, schedules or saves a draft | "Post this to all my platforms: ..." |
 | [`blog-to-posts`](skills/blog-to-posts/SKILL.md) | Turns a blog post or URL into a post per platform, with threads on X, Bluesky and Threads | "Write social posts for https://example.com/blog/launch" |
 | [`schedule-week`](skills/schedule-week/SKILL.md) | Drafts a week of posts, sets up the posting queue if needed, and fills it | "Schedule next week's posts about our new pricing" |
-| [`repurpose-video`](skills/repurpose-video/SKILL.md) | Posts one vertical video to Instagram Reels, YouTube Shorts and Facebook Reels (TikTok coming soon), with a caption, title and settings per platform | "Post this clip as a Reel and a Short" |
+| [`repurpose-video`](skills/repurpose-video/SKILL.md) | Posts one vertical video to Instagram Reels, YouTube Shorts, TikTok and Facebook Reels, with a caption, title and settings per platform | "Post this clip as a Reel and a Short" |
 | [`weekly-analytics-report`](skills/weekly-analytics-report/SKILL.md) | Compares this week with last week: views, reach, engagement and followers per account, and the top posts | "How did my social media do this week?" |
 | [`reconnect-accounts`](skills/reconnect-accounts/SKILL.md) | Finds accounts that cannot publish (expired logins, missing permissions, no Pinterest board), reconnects them through an Ampost link, and retries the posts they failed | "Fix my broken accounts" |
 | [`social-media-posting`](skills/social-media-posting/SKILL.md) | All of the above through the `ampost` CLI and an API key, without the MCP server; routes each task to a page in its `references/` | "Post this to Threads and Bluesky" |
@@ -145,7 +145,7 @@ under MIT-0:
 ```bash
 npm run build:clawhub
 clawhub skill publish dist/clawhub/social-media-posting --slug social-media-posting \
-  --name "Ampost: post to Instagram, YouTube, Threads + 6 more" --owner ampost --version 0.2.2 --categories communication --dry-run
+  --name "Ampost: post to Instagram, YouTube, Threads + 7 more" --owner ampost --version 0.2.3 --categories communication --dry-run
 ```
 
 Run it again without `--dry-run` to publish.

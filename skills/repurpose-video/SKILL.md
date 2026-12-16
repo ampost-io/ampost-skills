@@ -1,11 +1,11 @@
 ---
 name: repurpose-video
-description: Repurpose one short vertical video for Instagram Reels, YouTube Shorts and Facebook Reels (and optionally Threads, Bluesky, Pinterest or X, which depends on plan; TikTok coming soon) with Ampost. Checks the video against each platform's video rules from platforms_list, writes a caption, title and hashtags per platform, asks for the options each platform requires (YouTube madeForKids, the Reel placement), validates, then publishes or schedules. Use when the user has a video, clip or reel and wants it on Reels, Shorts or other short-video platforms.
+description: Repurpose one short vertical video for Instagram Reels, YouTube Shorts, TikTok and Facebook Reels (and optionally Threads, Bluesky, Pinterest or X, which depends on plan) with Ampost. Checks the video against each platform's video rules from platforms_list, writes a caption, title and hashtags per platform, asks for the options each platform requires (YouTube madeForKids, the Reel placement), validates, then publishes or schedules. Use when the user has a video, clip or reel and wants it on Reels, Shorts or other short-video platforms.
 license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, and the video as a public https URL or a file the user can upload.
 metadata:
   author: ampost
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # Repurpose a video for Reels and Shorts
@@ -33,9 +33,8 @@ Post one video to several short-video platforms, each with its own caption and s
   or square video up to 3 minutes becomes a Short, a horizontal one a regular video.
   `options.youtube.title` is the title, the text is the description, and
   `options.youtube.madeForKids` (true or false) is required: ask the user.
-- **TikTok**: often `availability: coming_soon` in `platforms_list`; then posting answers 403
-  `PLATFORM_COMING_SOON`. Leave it out and tell the user. Where it is open, `options.tiktok.privacyLevel`
-  is required and must be one of the TikTok account's `platformMetadata.privacyLevelOptions`, chosen
+- **TikTok**: the video must be uploaded through Ampost (`media_upload_create`), so it carries the
+  width, height and duration TikTok needs. `options.tiktok.privacyLevel` is required and must be one of the TikTok account's `platformMetadata.privacyLevelOptions`, chosen
   by the user. Show "By posting, you agree to TikTok's Music Usage Confirmation" and set
   `consent: true` only after the user agrees. Comments, Duet and Stitch stay off unless the user turns
   them on (`disableComment`, `disableDuet`, `disableStitch` set to false).

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.3
+
+- TikTok is live on Ampost: the skills, descriptions and README offer it instead of calling it coming
+  soon. `social-media-posting` and `repurpose-video` say what every TikTok post needs: media uploaded
+  through Ampost, a privacy level the user picks from the account's `privacyLevelOptions`, consent to
+  TikTok's Music Usage Confirmation, or `inboxDraft` instead. CSV rows and analytics include TikTok.
+  LinkedIn stays coming soon.
+
 ## 0.2.2
 
 - `social-media-posting` runs `npx -y ampost-cli@0.2.0`, a pinned version, instead of the latest

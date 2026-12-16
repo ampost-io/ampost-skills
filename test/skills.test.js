@@ -172,11 +172,10 @@ for (const name of skillNames) {
   });
 }
 
-/** TikTok and LinkedIn only as "coming soon", and X only with "depends on plan". */
+/** LinkedIn only as "coming soon", TikTok never as "coming soon", and X only with "depends on plan". */
 function assertPlatformNote(text, where) {
-  for (const platform of ["TikTok", "LinkedIn"]) {
-    if (text.includes(platform)) assert.match(text, /coming soon/i, `${where}: ${platform} is named as available`);
-  }
+  if (text.includes("LinkedIn")) assert.match(text, /coming soon/i, `${where}: LinkedIn is named as available`);
+  assert.doesNotMatch(text, /TikTok[^.;]*coming soon/i, `${where}: TikTok is live, not coming soon`);
   if (/\bX\b/.test(text)) assert.match(text, /X depends on plan|X, which depends on plan|where X depends on plan/, `${where}: X needs the plan note`);
 }
 
@@ -272,9 +271,19 @@ test(`${UMBRELLA}: the router lists a reference file for each task skill`, () =>
   }
 });
 
-test(`${UMBRELLA}: names TikTok and LinkedIn only as coming soon`, () => {
+test(`${UMBRELLA}: names LinkedIn only as coming soon, and TikTok as live`, () => {
   for (const line of skillText(UMBRELLA).split("\n")) {
-    if (/TikTok|LinkedIn/.test(line)) assert.match(line, /coming soon|coming_soon|PLATFORM_COMING_SOON/i, line);
+    if (/LinkedIn/.test(line)) assert.match(line, /coming soon|coming_soon|PLATFORM_COMING_SOON/i, line);
+    if (/TikTok/.test(line)) assert.doesNotMatch(line, /coming soon|coming_soon|PLATFORM_COMING_SOON/i, line);
+  }
+});
+
+test("no skill and no README line calls TikTok coming soon", () => {
+  const texts = [...taskSkills.map((name) => [name, skillText(name)]), ["README.md", read("README.md")]];
+  for (const [where, text] of texts) {
+    for (const line of text.split("\n")) {
+      if (/TikTok/.test(line)) assert.doesNotMatch(line, /coming soon|coming_soon|PLATFORM_COMING_SOON/i, `${where}: ${line}`);
+    }
   }
 });
 
