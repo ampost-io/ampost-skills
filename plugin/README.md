@@ -17,8 +17,8 @@ The plugin has two parts:
 
 - **Claude app (web, desktop):** add Ampost from Claude's plugin directory, then open Settings,
   Connectors, find Ampost and click Connect.
-- **Claude Code:** add Ampost from the plugin directory, then run `/mcp`, pick `plugin:ampost:ampost`
-  and sign in.
+- **Claude Code:** add Ampost from the plugin directory, then open the MCP servers menu, pick the
+  Ampost server and sign in.
 
 You need an [Ampost account](https://ampost.io/register?ref=claude-plugin). The Free plan works;
 scheduling and queues need a paid plan ([pricing](https://ampost.io/pricing?ref=claude-plugin)).

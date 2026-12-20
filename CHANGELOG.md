@@ -1,5 +1,10 @@
 # Changelog
 
+## Plugin 0.3.5
+
+- The plugin's README and skill carry no command-like text (slash commands, tool-name prefixes, JSON,
+  HTTP methods): the directory's policy check refuses it.
+
 ## Plugin 0.3.4
 
 - The plugin README says what the server's tools can do in the user's name: publish, schedule, change and

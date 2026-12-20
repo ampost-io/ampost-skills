@@ -358,7 +358,7 @@ test("plugin: ships exactly one skill, ampost", () => {
   assert.deepEqual(readdirSync(join(root, "plugin")).sort(), [".claude-plugin", ".mcp.json", "LICENSE", "README.md", "skills"]);
 });
 
-test("plugin: the ampost skill follows the spec, names only real tools, and its example is real", () => {
+test("plugin: the ampost skill follows the spec and names only real tools", () => {
   const source = read("plugin/skills/ampost/SKILL.md");
   const { fields, body } = parseFrontmatter(source);
   for (const key of Object.keys(fields)) assert.ok(SPEC_FIELDS.includes(key), `${key} is not an Agent Skills field`);
@@ -371,11 +371,6 @@ test("plugin: the ampost skill follows the spec, names only real tools, and its 
   const named = [...body.matchAll(/`([^`\s]+)`/g)].map(([, code]) => code.match(TOOL_PATTERN)?.[1]).filter(Boolean);
   assert.ok(named.length > 10);
   for (const tool of named) assert.ok(tools.has(tool), `${tool} is not an Ampost MCP tool`);
-  const found = examples(body);
-  assert.ok(found.length > 0);
-  for (const { tool, args } of found) {
-    for (const key of Object.keys(args)) assert.ok(tools.get(tool).arguments.includes(key), `${tool} has no argument ${key}`);
-  }
 });
 
 test("plugin: links to ampost.io carry ?ref=claude-plugin", () => {
@@ -402,4 +397,13 @@ test("plugin: the README says what the tools can do in the user's name, naming o
   const named = [...readme.matchAll(/`([a-z]+_[a-z_]+)`/g)].map(([, tool]) => tool).filter((t) => TOOL_PATTERN.test(t));
   assert.ok(named.length >= 20);
   for (const tool of named) assert.ok(tools.has(tool), `${tool} is not an Ampost MCP tool`);
+});
+
+test("plugin: no command-like text (the directory refuses slash commands, code, file and setting names)", () => {
+  for (const file of ["plugin/README.md", "plugin/skills/ampost/SKILL.md"]) {
+    const text = read(file);
+    for (const pattern of [/`\/[a-z]/, /mcp__/, /\.mcp\.json/, /\bnpm\b|\bnpx\b/, /\$[A-Z{]/, /&#/, /\bPUT\b/, /```/, /[<>]/]) {
+      assert.doesNotMatch(text, pattern, `${file} matches ${pattern}`);
+    }
+  }
 });
