@@ -383,3 +383,13 @@ test("plugin: links to ampost.io carry ?ref=claude-plugin", () => {
     for (const [url] of read(file).matchAll(AMPOST_LINK)) assert.match(url, /[?&]ref=claude-plugin/, `${file}: ${url}`);
   }
 });
+
+test("plugin: its text names no server but the one it declares, and no install command", () => {
+  // Anthropic's plugin directory refuses plugin text that tells Claude or the user to add another server.
+  const declared = readJson("plugin/.mcp.json").mcpServers.ampost.url;
+  for (const file of ["plugin/README.md", "plugin/skills/ampost/SKILL.md"]) {
+    const text = read(file);
+    for (const [url] of text.matchAll(/https:\/\/api\.ampost\.io[^\s)`"',]*/g)) assert.equal(url, declared, `${file}: ${url}`);
+    assert.doesNotMatch(text, /claude (?:mcp|plugin) (?:add|install)|mcp add|npx |npm install/, `${file} has an install command`);
+  }
+});

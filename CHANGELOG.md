@@ -1,5 +1,10 @@
 # Changelog
 
+## Plugin 0.3.3
+
+- The plugin's README and skill no longer tell anyone to add the full `/mcp` server or run an install
+  command: Anthropic's plugin directory refuses plugin text that adds a server the plugin does not declare.
+
 ## Plugin 0.3.2
 
 - The plugin's MCP server is `https://api.ampost.io/mcp/connector`, the URL of Ampost's listed Claude

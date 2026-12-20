@@ -2,10 +2,10 @@
 name: ampost
 description: Publish, schedule and track social media posts with Ampost. Use when the user mentions Ampost, or asks to post, schedule or cross-post text, images or video (Reels, Shorts, TikTok) to Instagram, Facebook, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram or Discord (X depends on plan), turn a blog post into social posts, plan a week of posts, connect or fix a social account, check a post's status or report on social media results.
 license: MIT
-compatibility: Needs the Ampost MCP server, which this plugin adds (https://api.ampost.io/mcp/connector, the same as the Ampost connector in Claude) or the full server (https://api.ampost.io/mcp), signed in with an Ampost account.
+compatibility: Needs the Ampost MCP server that this plugin adds (the same server as the Ampost connector in Claude), signed in with an Ampost account.
 metadata:
   author: ampost
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Ampost

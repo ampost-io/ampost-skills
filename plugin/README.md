@@ -17,21 +17,13 @@ The plugin has two parts:
 
 - **Claude app (web, desktop):** add Ampost from Claude's plugin directory, then open Settings,
   Connectors, find Ampost and click Connect.
-- **Claude Code:**
-
-  ```bash
-  claude plugin marketplace add ampost-io/ampost-skills && claude plugin install ampost@ampost-skills
-  ```
-
-  Then run `/mcp`, pick `plugin:ampost:ampost` and sign in.
+- **Claude Code:** add Ampost from the plugin directory, then run `/mcp`, pick `plugin:ampost:ampost`
+  and sign in.
 
 You need an [Ampost account](https://ampost.io/register?ref=claude-plugin). The Free plan works;
 scheduling and queues need a paid plan ([pricing](https://ampost.io/pricing?ref=claude-plugin)).
 Connect your social accounts in the [dashboard](https://ampost.io/app?ref=claude-plugin) or ask
 Claude to connect one.
-
-Developers who want every tool (direct file upload, platform sets, webhooks, bulk import) can add
-the full server, `https://api.ampost.io/mcp`, as their own MCP server; the skill works with both.
 
 Try: "Post this to Threads and Bluesky: we just shipped dark mode", "Schedule next week's posts
 about our new pricing", "How did my social media do this week?"
