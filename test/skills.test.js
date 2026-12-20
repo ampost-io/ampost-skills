@@ -407,3 +407,9 @@ test("plugin: no command-like text (the directory refuses slash commands, code, 
     }
   }
 });
+
+test("plugin: the skill has no web addresses or links", () => {
+  // Once the plugin is live, the directory refuses a text change in any file with web addresses,
+  // except the README, changelog, licence and link fields.
+  assert.doesNotMatch(read("plugin/skills/ampost/SKILL.md"), /https?:\/\/|\]\(/);
+});

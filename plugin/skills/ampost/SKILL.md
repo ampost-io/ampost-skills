@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server that this plugin adds (the same server as the Ampost connector in Claude), signed in with an Ampost account.
 metadata:
   author: ampost
-  version: "0.3.6"
+  version: "0.3.7"
 ---
 
 # Ampost
@@ -52,7 +52,7 @@ before anything that writes.
   ask them to sign in to the same account as before, then poll `accounts_connect_status` every few
   seconds until `connected`, `failed` or `expired`. Never publish to a network that is not connected.
 - `BOARD_NOT_SELECTED` (Pinterest): the user picks the default board in
-  [Connections](https://ampost.io/app/settings/connections?ref=claude-plugin), on the Pinterest card.
+  the Ampost dashboard under Settings, Connections, on the Pinterest card.
 
 ## 3. Write the posts
 
@@ -101,13 +101,13 @@ Publishing and scheduling are public actions on the user's own accounts.
 Report each `platformPosts` entry: platform, status and `publishedUrl`. `processing` means the
 platform is still handling a video; check again in a minute with `posts_get`, or `posts_list`
 without it. For `failed`, show `error.message`. After the user fixes the cause, `posts_retry`
-publishes the failed accounts again; without that tool, the user clicks Retry on the post in
-[Posts](https://ampost.io/app/posts?ref=claude-plugin).
+publishes the failed accounts again; without that tool, the user clicks Retry on the post on
+the Posts page of the Ampost dashboard.
 
 ## 7. Results
 
 `analytics_overview` for totals per account, `analytics_posts` for the top posts, and
 `analytics_followers` for follower growth. For a weekly report, compare this week with last week.
 X analytics read X units from the plan and are off until the user turns them on
-(`accounts_set_analytics`, or Turn on X analytics in
-[Analytics](https://ampost.io/app/analytics?ref=claude-plugin)); ask first.
+(`accounts_set_analytics`, or Turn on X analytics on the Analytics
+page of the Ampost dashboard); ask first.

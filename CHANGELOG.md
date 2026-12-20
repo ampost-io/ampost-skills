@@ -1,5 +1,10 @@
 # Changelog
 
+## Plugin 0.3.7
+
+- The skill has no links: once the plugin is live, the directory refuses text changes in a file
+  with web addresses. Dashboard pages are named instead.
+
 ## Plugin 0.3.6
 
 - The skill notices a read-only sign-in (no `posts:write` in `workspace_get`) and tells the user how to
