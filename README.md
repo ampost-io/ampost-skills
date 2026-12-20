@@ -5,9 +5,10 @@ Post, schedule, repurpose and report on social media from your AI agent.
 YouTube, Pinterest, Bluesky, Telegram and Discord (LinkedIn is coming soon) through one API and
 one MCP server.
 
-This repo is a **Claude Code plugin marketplace**. Its plugin `ampost` adds the hosted Ampost MCP
-server and seven task skills. The skills are plain [Agent Skills](https://agentskills.io), so they work in
-Codex, Cursor, VS Code, Gemini CLI, OpenCode, Windsurf and other agents too.
+This repo is a **Claude plugin marketplace**. Its plugin [`ampost`](plugin/) adds the hosted Ampost
+MCP server and one skill, `ampost`, that covers posting, scheduling, accounts and analytics. The repo
+also has seven task skills for other agents. They are plain [Agent Skills](https://agentskills.io), so
+they work in Codex, Cursor, VS Code, Gemini CLI, OpenCode, Windsurf and Claude Code.
 
 It also has one skill that needs no MCP server: [`social-media-posting`](skills/social-media-posting/SKILL.md)
 runs the [`ampost` CLI](https://github.com/ampost-io/ampost-cli) with an API key, for agents that
@@ -25,9 +26,9 @@ Then give the agent an [API key](https://ampost.io/app/settings/api-keys?ref=git
 The skill runs `npx ampost-cli@0.2.1` (a pinned version, Node.js 18 or later) for posting, scheduling, CSV import, account
 checks and analytics, and Node's `fetch` for the few platform options the CLI has no flag for
 (YouTube's `madeForKids`, a text per platform, threads). Its `references/` hold one page per task:
-the same seven tasks as the plugin's skills.
+the same seven tasks as the task skills.
 
-## Install in Claude Code
+## Install the plugin in Claude Code
 
 ```bash
 claude plugin marketplace add ampost-io/ampost-skills && claude plugin install ampost@ampost-skills
@@ -49,21 +50,21 @@ platform's rules.
 For CI, headless runs (`claude -p`) or a shared machine, use an
 [API key](https://ampost.io/app/settings/api-keys?ref=github):
 
-1. In `/mcp`, select `plugin:ampost:ampost` and disable it. The skills stay installed.
+1. In `/mcp`, select `plugin:ampost:ampost` and disable it. The skill stays installed.
 2. Add the server with your key:
 
    ```bash
    claude mcp add --transport http --scope user ampost https://api.ampost.io/mcp --header "Authorization: Bearer amp_live_YOUR_KEY"
    ```
 
-The skills call the tools by name, so they work with either server. The plugin's server sends no
+The skill calls the tools by name, so it works with either server. The plugin's server sends no
 key: a key in a plugin config would be shared with everyone who installs it, and a static
 `Authorization` header turns off the OAuth sign-in.
 
-## Skills
+## Task skills
 
-In Claude Code, a skill runs on its own when your request matches it, or as a command, such as
-`/ampost:post-everywhere`.
+The plugin carries only the `ampost` skill, so Claude has one clear skill to pick. These seven
+cover the same work task by task, for agents that load skills one by one (see Other agents):
 
 | Skill | What it does | Try |
 | --- | --- | --- |
@@ -113,12 +114,12 @@ connector has fewer tools than the full server (no direct upload, platform sets,
 boards or CSV import); where a tool is missing, the skills use another one or send the user to the
 matching dashboard page.
 
-## What the plugin runs and sends
+## What the plugin and the skills run and send
 
 - **MCP server:** the plugin connects one remote server, `https://api.ampost.io/mcp`, which you sign
   in to with your Ampost account (OAuth). Posts, media and account requests go to Ampost, which
   publishes them to the social accounts you connected. The plugin stores no key.
-- **Task skills:** instructions only. They run no code and call only the Ampost MCP tools.
+- **The `ampost` skill and the task skills:** instructions only. They run no code and call only the Ampost MCP tools.
 - **`social-media-posting`:** for agents without the MCP server it runs `npx -y ampost-cli@0.2.1`
   (a pinned npm package) and Node's `fetch`, both only to `api.ampost.io`, with the API key the user
   put in `AMPOST_API_KEY`. When the Ampost MCP tools are connected, it uses them instead.
@@ -127,9 +128,9 @@ matching dashboard page.
 ## What's in the repo
 
 ```text
-.claude-plugin/marketplace.json   the marketplace: one plugin, ampost, at the repo root
-.claude-plugin/plugin.json        the plugin manifest
-.mcp.json                         the hosted MCP server, OAuth sign-in
+.claude-plugin/marketplace.json   the marketplace: one plugin, ampost, in plugin/
+plugin/                           the Claude plugin: manifest, .mcp.json (hosted MCP server, OAuth
+                                  sign-in) and the one skill skills/ampost/
 skills/<name>/SKILL.md            the seven task skills
 skills/social-media-posting/      the CLI-based skill for skills.sh and ClawHub, with references/
 scripts/build-clawhub.mjs         copies it to dist/clawhub/ with ?ref=clawhub links
@@ -142,8 +143,9 @@ test/                             offline checks; mcp-tools.json lists the serve
 ```bash
 npm test                 # spec, tool names and example arguments, CLI commands, manifests, links
 npm run build:clawhub    # dist/clawhub/social-media-posting, the folder to publish on ClawHub
-claude plugin validate --strict .
-claude --plugin-dir .    # try the plugin without installing it
+claude plugin validate --strict .         # the marketplace
+claude plugin validate --strict plugin    # the plugin, with the plugin directory's checks
+claude --plugin-dir plugin                # try the plugin without installing it
 ```
 
 `test/mcp-tools.json` is exported from the Ampost server code. A skill that names a tool or an

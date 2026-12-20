@@ -1,5 +1,12 @@
 # Changelog
 
+## Plugin 0.3.0
+
+- The Claude plugin moved to `plugin/` and carries one skill, `ampost`, next to the hosted MCP server,
+  instead of all eight skills: Claude has one clear skill to pick. It works with the full server and
+  with the Claude connector's smaller tool set. The seven task skills and `social-media-posting` stay
+  in `skills/` for skills.sh, ClawHub and other agents. Links in the plugin carry `?ref=claude-plugin`.
+
 ## 0.2.6
 
 - `social-media-posting` uses the Ampost MCP tools when they are connected (the plugin or the Claude

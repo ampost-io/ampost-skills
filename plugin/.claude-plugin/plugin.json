@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "ampost",
+  "displayName": "Ampost",
+  "version": "0.3.0",
+  "description": "Post, schedule and analyze social media from Claude with Ampost: Instagram, Facebook, Threads, TikTok, YouTube, Pinterest, Bluesky, Telegram, Discord and X (X depends on plan). The hosted Ampost MCP server (sign in with your Ampost account, no key) and one skill that checks each platform's rules, validates before posting and asks before it publishes",
+  "author": {
+    "name": "Ampost",
+    "email": "support@ampost.io",
+    "url": "https://ampost.io?ref=claude-plugin"
+  },
+  "homepage": "https://ampost.io/docs/mcp?ref=claude-plugin",
+  "repository": "https://github.com/ampost-io/ampost-skills",
+  "license": "MIT",
+  "keywords": [
+    "social media",
+    "scheduling",
+    "mcp",
+    "instagram",
+    "threads",
+    "youtube",
+    "bluesky",
+    "pinterest",
+    "analytics"
+  ],
+  "network": {
+    "hosts": [
+      "api.ampost.io",
+      "ampost.io"
+    ]
+  },
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://ampost.io/docs/mcp?ref=claude-plugin",
+  "supportUrl": "https://github.com/ampost-io/ampost-skills/issues",
+  "privacyPolicyUrl": "https://ampost.io/privacy?ref=claude-plugin",
+  "termsOfServiceUrl": "https://ampost.io/tos?ref=claude-plugin"
+}

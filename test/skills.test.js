@@ -22,7 +22,7 @@ const snapshot = readJson("test/mcp-tools.json");
 const tools = new Map(snapshot.tools.map((tool) => [tool.name, tool]));
 const platforms = Object.keys(snapshot.platformOptions);
 const pkg = readJson("package.json");
-const plugin = readJson(".claude-plugin/plugin.json");
+const plugin = readJson("plugin/.claude-plugin/plugin.json");
 const marketplace = readJson(".claude-plugin/marketplace.json");
 const cli = readJson("test/cli-commands.json").commands;
 
@@ -100,7 +100,7 @@ function skillText(name) {
     .join("\n");
 }
 
-test("the plugin ships the seven task skills and the umbrella skill", () => {
+test("the repo ships the seven task skills and the umbrella skill", () => {
   assert.deepEqual(taskSkills, [
     "blog-to-posts",
     "csv-bulk-import",
@@ -185,17 +185,16 @@ test("the plugin and marketplace descriptions name only live platforms, and X wi
   for (const entry of marketplace.plugins) assertPlatformNote(entry.description, `marketplace.json ${entry.name}`);
 });
 
-test("the marketplace lists the plugin at its root, under the manifest's name", () => {
+test("the marketplace lists the plugin in plugin/, under the manifest's name", () => {
   assert.equal(marketplace.plugins.length, 1);
   assert.equal(marketplace.plugins[0].name, plugin.name, "entry name and plugin.json name must match");
-  assert.equal(marketplace.plugins[0].source, "./");
-  assert.equal(plugin.version, pkg.version);
+  assert.equal(marketplace.plugins[0].source, "./plugin");
   assert.equal(plugin.license, pkg.license);
-  assert.ok(existsSync(join(root, plugin.icon)), "plugin.json icon exists");
+  assert.ok(existsSync(join(root, "plugin", plugin.icon)), "plugin.json icon exists");
 });
 
 test("the plugin connects the hosted MCP server with OAuth (no key in the config)", () => {
-  const { mcpServers } = readJson(".mcp.json");
+  const { mcpServers } = readJson("plugin/.mcp.json");
   assert.deepEqual(Object.keys(mcpServers), ["ampost"]);
   assert.equal(mcpServers.ampost.type, "http");
   assert.equal(mcpServers.ampost.url, snapshot.server);
@@ -205,7 +204,7 @@ test("the plugin connects the hosted MCP server with OAuth (no key in the config
 const AMPOST_LINK = /https:\/\/ampost\.io[^\s)"'`>]*/g;
 
 test("links to ampost.io carry ?ref=github", () => {
-  const files = ["README.md", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ...taskSkills.map((name) => `skills/${name}/SKILL.md`)];
+  const files = ["README.md", ".claude-plugin/marketplace.json", ...taskSkills.map((name) => `skills/${name}/SKILL.md`)];
   for (const file of files) {
     for (const [url] of read(file).matchAll(AMPOST_LINK)) {
       assert.match(url, /[?&]ref=github/, `${file}: ${url}`);
@@ -348,5 +347,39 @@ test("hermes: the ampost skill follows the spec and names only real tools", () =
 test("hermes: links to ampost.io carry ?ref=hermes", () => {
   for (const file of ["hermes/README.md", "hermes/plugin.json", "hermes/skills/ampost/SKILL.md"]) {
     for (const [url] of read(file).matchAll(AMPOST_LINK)) assert.match(url, /[?&]ref=hermes/, `${file}: ${url}`);
+  }
+});
+
+// plugin/: the Claude plugin (Claude Code marketplace and Anthropic's plugin directory): the hosted
+// MCP server and one skill, so Claude has one clear skill to pick instead of eight overlapping ones.
+test("plugin: ships exactly one skill, ampost", () => {
+  const names = readdirSync(join(root, "plugin", "skills"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  assert.deepEqual(names, ["ampost"]);
+  assert.deepEqual(readdirSync(join(root, "plugin")).sort(), [".claude-plugin", ".mcp.json", "LICENSE", "README.md", "skills"]);
+});
+
+test("plugin: the ampost skill follows the spec, names only real tools, and its example is real", () => {
+  const source = read("plugin/skills/ampost/SKILL.md");
+  const { fields, body } = parseFrontmatter(source);
+  for (const key of Object.keys(fields)) assert.ok(SPEC_FIELDS.includes(key), `${key} is not an Agent Skills field`);
+  assert.equal(fields.name, "ampost");
+  assert.equal(fields.license, plugin.license);
+  assert.equal(fields.metadata.version, plugin.version, "metadata.version follows plugin.json");
+  assert.ok(fields.description.length <= 1024 && !/[<>]/.test(fields.description));
+  assertPlatformNote(fields.description, "plugin skill");
+  assert.ok(body.split("\n").length < 500);
+  const named = [...body.matchAll(/`([^`\s]+)`/g)].map(([, code]) => code.match(TOOL_PATTERN)?.[1]).filter(Boolean);
+  assert.ok(named.length > 10);
+  for (const tool of named) assert.ok(tools.has(tool), `${tool} is not an Ampost MCP tool`);
+  const found = examples(body);
+  assert.ok(found.length > 0);
+  for (const { tool, args } of found) {
+    for (const key of Object.keys(args)) assert.ok(tools.get(tool).arguments.includes(key), `${tool} has no argument ${key}`);
+  }
+});
+
+test("plugin: links to ampost.io carry ?ref=claude-plugin", () => {
+  for (const file of ["plugin/README.md", "plugin/.claude-plugin/plugin.json", "plugin/skills/ampost/SKILL.md"]) {
+    for (const [url] of read(file).matchAll(AMPOST_LINK)) assert.match(url, /[?&]ref=claude-plugin/, `${file}: ${url}`);
   }
 });
