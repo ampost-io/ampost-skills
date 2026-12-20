@@ -393,3 +393,13 @@ test("plugin: its text names no server but the one it declares, and no install c
     assert.doesNotMatch(text, /claude (?:mcp|plugin) (?:add|install)|mcp add|npx |npm install/, `${file} has an install command`);
   }
 });
+
+test("plugin: the README says what the tools can do in the user's name, naming only real tools", () => {
+  // Anthropic's plugin directory refuses a plugin whose text does not describe tools that publish or delete.
+  const readme = read("plugin/README.md");
+  assert.match(readme, /## What Claude can do in your name/);
+  for (const word of ["publish", "Delete", "access"]) assert.ok(readme.includes(word), `README must say what tools ${word}`);
+  const named = [...readme.matchAll(/`([a-z]+_[a-z_]+)`/g)].map(([, tool]) => tool).filter((t) => TOOL_PATTERN.test(t));
+  assert.ok(named.length >= 20);
+  for (const tool of named) assert.ok(tools.has(tool), `${tool} is not an Ampost MCP tool`);
+});

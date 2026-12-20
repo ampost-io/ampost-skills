@@ -28,6 +28,30 @@ Claude to connect one.
 Try: "Post this to Threads and Bluesky: we just shipped dark mode", "Schedule next week's posts
 about our new pricing", "How did my social media do this week?"
 
+## What Claude can do in your name
+
+The server's tools act on your Ampost workspace and the social accounts you connected to it. Claude
+shows you a preview and asks before it publishes, schedules or deletes anything.
+
+- **Publish and schedule:** `posts_create` publishes a post now, schedules it or puts it in your
+  queue; `posts_publish` publishes a draft or scheduled post now. Published posts are public on the
+  social accounts you chose.
+- **Change posts:** `posts_update` changes a draft or scheduled post (text, media, time, accounts).
+- **Delete:** `posts_delete` discards a post that is not published yet, including a scheduled one,
+  and deletes its media from Ampost storage. It cannot take down a published post.
+- **Change account access:** `accounts_connect` starts connecting a social account or reconnecting
+  one; you sign in to the platform and approve access on its own page.
+- **Change the queue:** `queue_update` sets your weekly posting times.
+- **Upload media:** `media_upload_create` gives you a page to upload a file to Ampost.
+- **Send feedback:** `feedback_submit` sends a bug report or suggestion to Ampost, only when you
+  agree.
+- **Read only:** `workspace_get`, `platforms_list`, `accounts_list`, `accounts_connect_status`,
+  `posts_list`, `posts_validate` (checks a post and creates nothing), `media_upload_status`,
+  `queue_get`, `queue_slots`, `analytics_overview`, `analytics_posts`, `analytics_followers` and
+  `docs_search`.
+
+The tools cannot pay, change your plan, delete your account or take down published posts.
+
 ## What the plugin runs and sends
 
 - One remote MCP server, `https://api.ampost.io/mcp/connector`, with OAuth sign-in. Posts, media and account

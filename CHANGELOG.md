@@ -1,5 +1,10 @@
 # Changelog
 
+## Plugin 0.3.4
+
+- The plugin README says what the server's tools can do in the user's name: publish, schedule, change and
+  delete posts, connect accounts, change the queue (directory policy).
+
 ## Plugin 0.3.3
 
 - The plugin's README and skill no longer tell anyone to add the full `/mcp` server or run an install
