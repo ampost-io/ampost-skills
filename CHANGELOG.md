@@ -1,5 +1,9 @@
 # Changelog
 
+## Plugin 0.3.8
+
+- The skill drops the words the directory reads as web addresses (https, URL).
+
 ## Plugin 0.3.7
 
 - The skill has no links: once the plugin is live, the directory refuses text changes in a file
