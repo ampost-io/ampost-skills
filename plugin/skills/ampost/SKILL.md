@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server that this plugin adds (the same server as the Ampost connector in Claude), signed in with an Ampost account.
 metadata:
   author: ampost
-  version: "0.3.5"
+  version: "0.3.6"
 ---
 
 # Ampost
@@ -24,7 +24,16 @@ plan and what this connection may do.
 - **No Ampost tools, or an auth error**: Ampost is not signed in yet. In Claude Code, ask the user to
   open the MCP servers menu, pick the Ampost server and sign in in the browser. In the Claude app, ask them to
   open Settings, Connectors, find Ampost and click Connect. New users sign up on that page (the Free
-  plan needs no card). Then retry.
+  plan needs no card). On Ampost's page they choose Publish and read to post from here. Then retry.
+- **Read-only sign-in**: `access.scopes` has no `posts:write`. The tools that write, such as
+  `posts_create` and `accounts_connect`, are then missing from your tools, with no error. When the
+  user wants to post, schedule, upload or connect an account, say so before you draft anything: this
+  connection can only read, and they need to sign in again. They disconnect Ampost in the same menu
+  or settings, connect it again and choose Publish and read on Ampost's page. Then call
+  `workspace_get` again. With `posts:propose` in the list, drafts still work, and an approver
+  publishes them. When `role` is `viewer`, signing in again does not help: an owner or admin of
+  the workspace has to change the role first. For reading posts or analytics, carry on without
+  mentioning any of this.
 - An Ampost error has a `code`, a `message` and `details`. Show `message` as it is.
   `UPGRADE_REQUIRED` means the plan lacks the feature (scheduling and queues need a paid plan) and
   `INSUFFICIENT_SCOPE` means the sign-in lacks access; retrying fixes neither. When `error.report`

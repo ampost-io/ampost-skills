@@ -1,5 +1,10 @@
 # Changelog
 
+## Plugin 0.3.6
+
+- The skill notices a read-only sign-in (no `posts:write` in `workspace_get`) and tells the user how to
+  sign in again with Publish and read, instead of finding out that the posting tools are missing.
+
 ## Plugin 0.3.5
 
 - The plugin's README and skill carry no command-like text (slash commands, tool-name prefixes, JSON,
