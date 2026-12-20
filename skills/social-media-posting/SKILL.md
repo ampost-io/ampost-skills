@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs Node.js 18 or later (npx runs ampost-cli@0.2.1, a fixed version, from npm) and an Ampost API key in AMPOST_API_KEY. The hosted Ampost MCP server is optional.
 metadata:
   author: ampost
-  version: "0.2.5"
+  version: "0.2.6"
   openclaw:
     requires:
       env:
@@ -23,6 +23,11 @@ metadata:
 YouTube, Pinterest, Bluesky, Telegram, Discord and X through one API. This skill drives it from the
 shell with the `ampost` command (npm package `ampost-cli`). LinkedIn is coming soon: posting to it
 answers 403 `PLATFORM_COMING_SOON` for most accounts. X depends on the user's plan.
+
+**Ampost tools already connected?** If the agent has the Ampost MCP tools (for example
+`platforms_list` and `posts_create`, from the Ampost plugin or connector), use them instead of the CLI:
+they are signed in already, so skip the setup below and never ask for an API key. The task pages in
+`references/` still apply; call the tool that does what the CLI command would.
 
 ## Setup
 

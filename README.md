@@ -106,9 +106,23 @@ The skills use only the Agent Skills fields (`name`, `description`, `license`, `
 
    Claude Code without the plugin: copy them to `.claude/skills/` or `~/.claude/skills/`.
 
-Claude chat (claude.ai and the apps) takes skills as uploads: zip one skill folder and add it under
-Settings, Capabilities, Skills, with Ampost added as a
-[custom connector](https://ampost.io/docs/mcp/install?ref=github).
+Claude chat (claude.ai and the desktop and mobile apps): add the
+[Ampost connector](https://claude.ai/directory/ampost) and sign in with your Ampost account. The
+skills can be added too: zip one skill folder and add it under Settings, Capabilities, Skills. The
+connector has fewer tools than the full server (no direct upload, platform sets, retry, Pinterest
+boards or CSV import); where a tool is missing, the skills use another one or send the user to the
+matching dashboard page.
+
+## What the plugin runs and sends
+
+- **MCP server:** the plugin connects one remote server, `https://api.ampost.io/mcp`, which you sign
+  in to with your Ampost account (OAuth). Posts, media and account requests go to Ampost, which
+  publishes them to the social accounts you connected. The plugin stores no key.
+- **Task skills:** instructions only. They run no code and call only the Ampost MCP tools.
+- **`social-media-posting`:** for agents without the MCP server it runs `npx -y ampost-cli@0.2.1`
+  (a pinned npm package) and Node's `fetch`, both only to `api.ampost.io`, with the API key the user
+  put in `AMPOST_API_KEY`. When the Ampost MCP tools are connected, it uses them instead.
+- No hooks, no telemetry, no other hosts.
 
 ## What's in the repo
 
@@ -145,7 +159,7 @@ under MIT-0:
 ```bash
 npm run build:clawhub
 clawhub skill publish dist/clawhub/social-media-posting --slug social-media-posting \
-  --name "Ampost: post to Instagram, YouTube, Threads + 7 more" --owner ampost --version 0.2.5 --categories communication --dry-run
+  --name "Ampost: post to Instagram, YouTube, Threads + 7 more" --owner ampost --version 0.2.6 --categories communication --dry-run
 ```
 
 Run it again without `--dry-run` to publish.

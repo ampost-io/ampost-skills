@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, with account access, and a browser where the user can sign in to the social platform.
 metadata:
   author: ampost
-  version: "0.2.5"
+  version: "0.2.6"
 ---
 
 # Reconnect broken accounts
@@ -75,3 +75,12 @@ Reconnect one account. `accounts_connect` arguments:
   platform's own settings (`providerAccessSettings` in the `accounts_disconnect` result).
 - **A new account** (not a reconnect): `accounts_connect` with `platform` and, to make sure the user
   signs in to the right one, `expectedUsername`.
+
+## When a tool is missing
+
+Ampost's Claude connector and other chat connectors carry fewer tools than the full MCP server. If a tool named above is not in your tool list, do this instead, and never tell the user a tool is broken:
+
+- `accounts_get`: call `accounts_list` and read the account's `health` there.
+- `posts_retry`: tell the user to open [Posts](https://ampost.io/app/posts?ref=github) in the Ampost dashboard and click Retry on the post.
+- `accounts_list_boards` or `accounts_set_board`: tell the user to pick the Pinterest default board in [Connections](https://ampost.io/app/settings/connections?ref=github), on the Pinterest card, then continue.
+- `accounts_disconnect`: tell the user to disconnect the account in [Connections](https://ampost.io/app/settings/connections?ref=github).

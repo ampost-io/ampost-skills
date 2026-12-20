@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent. Scheduling and queues need a paid Ampost plan.
 metadata:
   author: ampost
-  version: "0.2.5"
+  version: "0.2.6"
 ---
 
 # Schedule a week of content into the queue
@@ -74,3 +74,9 @@ One queued post for a set. `posts_validate` arguments:
   future) and leave out `useQueue`. Several targets are allowed then.
 - **Several platform sets**: each set has its own queue; queue the posts per set.
 - **A post must go out at a fixed time** (a launch): give it `scheduledFor`. It does not take a slot.
+
+## When a tool is missing
+
+Ampost's Claude connector and other chat connectors carry fewer tools than the full MCP server. If a tool named above is not in your tool list, do this instead, and never tell the user a tool is broken:
+
+- `platform_sets_list`: use `accounts_list`; accounts with the same `platformSetId` form one set. With accounts in several sets, ask which ones to use.

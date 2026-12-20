@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, and the video as a public https URL or a file the user can upload.
 metadata:
   author: ampost
-  version: "0.2.5"
+  version: "0.2.6"
 ---
 
 # Repurpose a video for Reels and Shorts
@@ -94,3 +94,10 @@ One vertical video as a Reel and a Short. `posts_validate` arguments:
   `RATE_LIMITED` until midnight Pacific Time. Ampost retries on its own.
 - **TikTok inbox draft**: `options.tiktok.inboxDraft: true` sends the video to the creator's TikTok
   inbox to finish in the app, with no privacy or consent needed. A video draft has no caption.
+
+## When a tool is missing
+
+Ampost's Claude connector and other chat connectors carry fewer tools than the full MCP server. If a tool named above is not in your tool list, do this instead, and never tell the user a tool is broken:
+
+- `media_upload_direct`: use `media_upload_create` and give the user `uploadPageUrl` to upload the file, then poll `media_upload_status` as above.
+- `posts_get`: call `posts_list` (filter by `status` or `search`) and read the post there.

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, with analytics read access.
 metadata:
   author: ampost
-  version: "0.2.5"
+  version: "0.2.6"
 ---
 
 # Weekly analytics report
@@ -68,3 +68,9 @@ This week's totals for one platform set. `analytics_overview` arguments:
 - **No posts this week**: report the follower change and say there were no posts.
 - **X**: analytics read X units from the plan. Turning them on is `accounts_set_analytics`; ask
   before you do.
+
+## When a tool is missing
+
+Ampost's Claude connector and other chat connectors carry fewer tools than the full MCP server. If a tool named above is not in your tool list, do this instead, and never tell the user a tool is broken:
+
+- `accounts_set_analytics`: tell the user to open [Analytics](https://ampost.io/app/analytics?ref=github) in the Ampost dashboard and click Turn on X analytics; the first sync runs within the hour.

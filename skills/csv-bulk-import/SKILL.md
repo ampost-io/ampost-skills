@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, and the CSV as a file the agent can read or text the user pastes.
 metadata:
   author: ampost
-  version: "0.2.5"
+  version: "0.2.6"
 ---
 
 # CSV bulk import
@@ -90,3 +90,11 @@ The second row has no `scheduledFor` and no `useQueue`, so it becomes a draft.
   files uploaded to Ampost (`media_upload_direct` for files you have, `media_upload_create` for the
   user's).
 - **Queued rows** need a queue with slots in their platform set (`queue_get`).
+
+## When a tool is missing
+
+Ampost's Claude connector and other chat connectors carry fewer tools than the full MCP server. If a tool named above is not in your tool list, do this instead, and never tell the user a tool is broken:
+
+- `posts_import_csv`: create the posts one by one instead. For each row, build the `posts_create` arguments, check them with `posts_validate`, show the user the list with every error, and after the user approves call `posts_create` per row, each with its own new UUID as `idempotencyKey`. Report which rows were created and which failed.
+- `platform_sets_list`: use `accounts_list`; accounts with the same `platformSetId` form one set. With accounts in several sets, ask which ones to use.
+- `media_upload_direct`: use `media_upload_create` and give the user `uploadPageUrl` to upload the file, then poll `media_upload_status` as above.

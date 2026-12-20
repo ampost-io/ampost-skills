@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, signed in with an Ampost account or an Ampost API key.
 metadata:
   author: ampost
-  version: "0.2.5"
+  version: "0.2.6"
 ---
 
 # Post to all my platforms
@@ -99,3 +99,13 @@ Then call `posts_create` with the same arguments plus `idempotencyKey`.
 - **Alt text**: the result warns `ALT_TEXT_NOT_SENT` where the platform leaves it out.
 - **First comment or thread**: only where `firstComment.supported` or `thread.supported` is true, not
   both on one platform. Set them per platform with `options.<platform>.firstComment` or `.thread`.
+
+## When a tool is missing
+
+Ampost's Claude connector and other chat connectors carry fewer tools than the full MCP server. If a tool named above is not in your tool list, do this instead, and never tell the user a tool is broken:
+
+- `platform_sets_list`: use `accounts_list`; accounts with the same `platformSetId` form one set. With accounts in several sets, ask which ones to use.
+- `media_upload_direct`: use `media_upload_create` and give the user `uploadPageUrl` to upload the file, then poll `media_upload_status` as above.
+- `posts_get`: call `posts_list` (filter by `status` or `search`) and read the post there.
+- `posts_retry`: tell the user to open [Posts](https://ampost.io/app/posts?ref=github) in the Ampost dashboard and click Retry on the post.
+- `accounts_list_boards` or `accounts_set_board`: tell the user to pick the Pinterest default board in [Connections](https://ampost.io/app/settings/connections?ref=github), on the Pinterest card, then continue.

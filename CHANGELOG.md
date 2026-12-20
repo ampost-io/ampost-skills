@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.6
+
+- `social-media-posting` uses the Ampost MCP tools when they are connected (the plugin or the Claude
+  connector), so it never asks for an API key there.
+- Skills work with the smaller tool set of the Claude connector (`/mcp/connector`): each says what to
+  use when a tool is missing, such as `media_upload_create` for `media_upload_direct`, posts created one
+  by one for `posts_import_csv`, or the dashboard page for retries, Pinterest boards and X analytics.
+- The README says what the plugin runs and sends, and how to add Ampost in Claude chat.
+
 ## 0.2.5
 
 - Schedule a week asks the user to approve the list before it creates the posts, and posting asks
