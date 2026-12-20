@@ -197,7 +197,7 @@ test("the plugin connects the hosted MCP server with OAuth (no key in the config
   const { mcpServers } = readJson("plugin/.mcp.json");
   assert.deepEqual(Object.keys(mcpServers), ["ampost"]);
   assert.equal(mcpServers.ampost.type, "http");
-  assert.equal(mcpServers.ampost.url, snapshot.server);
+  assert.equal(mcpServers.ampost.url, `${snapshot.server}/connector`, "the URL of the listed Claude connector, so the directory matches them");
   assert.equal(mcpServers.ampost.headers, undefined, "a static Authorization header turns off OAuth sign-in");
 });
 

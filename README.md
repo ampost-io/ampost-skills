@@ -116,7 +116,8 @@ matching dashboard page.
 
 ## What the plugin and the skills run and send
 
-- **MCP server:** the plugin connects one remote server, `https://api.ampost.io/mcp`, which you sign
+- **MCP server:** the plugin connects one remote server, `https://api.ampost.io/mcp/connector` (Ampost's
+  connector endpoint, 21 tools; `/mcp` has all of them), which you sign
   in to with your Ampost account (OAuth). Posts, media and account requests go to Ampost, which
   publishes them to the social accounts you connected. The plugin stores no key.
 - **The `ampost` skill and the task skills:** instructions only. They run no code and call only the Ampost MCP tools.

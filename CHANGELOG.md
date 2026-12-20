@@ -1,5 +1,10 @@
 # Changelog
 
+## Plugin 0.3.2
+
+- The plugin's MCP server is `https://api.ampost.io/mcp/connector`, the URL of Ampost's listed Claude
+  connector, so the plugin directory matches the two. The full `/mcp` stays available to add by hand.
+
 ## Plugin 0.3.1
 
 - plugin.json drops `network`: Anthropic's plugin directory accepts it only from Verified organizations.
