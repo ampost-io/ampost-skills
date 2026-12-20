@@ -1,5 +1,9 @@
 # Changelog
 
+## Plugin 0.3.1
+
+- plugin.json drops `network`: Anthropic's plugin directory accepts it only from Verified organizations.
+
 ## Plugin 0.3.0
 
 - The Claude plugin moved to `plugin/` and carries one skill, `ampost`, next to the hosted MCP server,
