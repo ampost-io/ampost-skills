@@ -1,5 +1,5 @@
 {
-  "source": "ampost-cli 0.3.0 --help",
+  "source": "ampost-cli 0.4.0 --help",
   "commands": {
     "auth login": [
       "--help",
@@ -117,7 +117,7 @@
       "--wait-timeout",
       "-w"
     ],
-    "posts delete": [
+    "posts discard": [
       "--help",
       "--json"
     ],

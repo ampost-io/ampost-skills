@@ -1,6 +1,6 @@
 {
   "name": "ampost",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "description": "Post, schedule and report on social media from Gemini CLI with Ampost: Instagram, Facebook, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram and Discord (X depends on plan; LinkedIn coming soon). The hosted Ampost MCP server (sign in with your Ampost account, no key) and skills that check each platform's rules, validate before posting and ask before they publish.",
   "mcpServers": {
     "ampost": {

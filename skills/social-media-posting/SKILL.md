@@ -2,10 +2,10 @@
 name: social-media-posting
 description: Post, schedule and cross-post text, images and video (Reels, Shorts, TikTok) to Instagram, TikTok, YouTube, Threads, Facebook, Pinterest, Bluesky, Telegram, Discord and X (X depends on plan) from your agent with Ampost, checked against each platform's rules first. Use when the user asks to post, schedule, cross-post, repurpose a video or a blog post, import posts from a CSV, fix connected accounts, or report on social media.
 license: MIT
-compatibility: Needs Node.js 18 or later (npx runs ampost-cli@0.3.0, a fixed version, from npm) and an Ampost API key in AMPOST_API_KEY. The hosted Ampost MCP server is optional.
+compatibility: Needs Node.js 18 or later (npx runs ampost-cli@0.4.0, a fixed version, from npm) and an Ampost API key in AMPOST_API_KEY. The hosted Ampost MCP server is optional.
 metadata:
   author: ampost
-  version: "0.2.7"
+  version: "0.2.8"
   openclaw:
     requires:
       env:
@@ -37,15 +37,15 @@ they are signed in already, so skip the setup below and never ask for an API key
    [Setup → API keys](https://ampost.io/app/settings/api-keys?ref=skills-sh), exported as
    `AMPOST_API_KEY`. Never ask for the key in chat and never print it; if it is missing, ask the
    user to set it in their environment, or, on their own computer, to run
-   `npx -y ampost-cli@0.3.0 auth login` in their terminal: it opens the browser, they approve, and the
+   `npx -y ampost-cli@0.4.0 auth login` in their terminal: it opens the browser, they approve, and the
    CLI saves a key it uses whenever `AMPOST_API_KEY` is unset. `ampost auth status --json` says which
    key is in use.
 2. **Accounts.** The user connects their social accounts in the
    [dashboard](https://ampost.io/app?ref=skills-sh). Connecting needs the user's browser; it cannot
    happen in chat.
-3. **The command.** Run `npx -y ampost-cli@0.3.0 <command>` (this exact version, the one this skill
+3. **The command.** Run `npx -y ampost-cli@0.4.0 <command>` (this exact version, the one this skill
    was tested with), or `ampost <command>` if the user installed it with
-   `npm install -g ampost-cli@0.3.0`. Below, `ampost` means either.
+   `npm install -g ampost-cli@0.4.0`. Below, `ampost` means either.
 4. **Check it:** `ampost accounts list --json`. Exit code 3 means no key or a refused key.
 
 ## How to call it
