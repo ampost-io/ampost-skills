@@ -11,6 +11,10 @@
   adds the hosted MCP server (OAuth sign-in with `/mcp auth ampost`, no key), the skills and
   `GEMINI.md`, a short context file with the rules for posting safely.
 
+## Plugin 0.3.11
+
+- The plugin README also describes `media_upload_direct`, matching all 22 tools on `/mcp/connector`.
+
 ## Plugin 0.3.10
 
 - The skill drops dotted field paths (`error.report` and other `a.b` names): Anthropic's plugin

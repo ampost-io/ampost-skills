@@ -453,7 +453,7 @@ test("plugin: the README says what the tools can do in the user's name, naming o
   assert.match(readme, /## What Claude can do in your name/);
   for (const word of ["publish", "Delete", "access"]) assert.ok(readme.includes(word), `README must say what tools ${word}`);
   const named = [...readme.matchAll(/`([a-z]+_[a-z_]+)`/g)].map(([, tool]) => tool).filter((t) => TOOL_PATTERN.test(t));
-  assert.ok(named.length >= 20);
+  assert.ok(named.length >= 22);
   for (const tool of named) assert.ok(tools.has(tool), `${tool} is not an Ampost MCP tool`);
 });
 

@@ -42,7 +42,7 @@ shows you a preview and asks before it publishes, schedules or deletes anything.
 - **Change account access:** `accounts_connect` starts connecting a social account or reconnecting
   one; you sign in to the platform and approve access on its own page.
 - **Change the queue:** `queue_update` sets your weekly posting times.
-- **Upload media:** `media_upload_create` gives you a page to upload a file to Ampost.
+- **Upload media:** `media_upload_direct` uploads a file you chose directly to Ampost; `media_upload_create` gives you a page to upload a file from your device.
 - **Send feedback:** `feedback_submit` sends a bug report or suggestion to Ampost, only when you
   agree.
 - **Read only:** `workspace_get`, `platforms_list`, `accounts_list`, `accounts_connect_status`,
