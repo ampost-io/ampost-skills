@@ -306,7 +306,7 @@
       ]
     },
     {
-      "name": "posts_delete",
+      "name": "posts_discard",
       "scope": "posts:write",
       "readOnly": false,
       "arguments": [

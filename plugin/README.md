@@ -37,8 +37,9 @@ shows you a preview and asks before it publishes, schedules or deletes anything.
   queue; `posts_publish` publishes a draft or scheduled post now. Published posts are public on the
   social accounts you chose.
 - **Change posts:** `posts_update` changes a draft or scheduled post (text, media, time, accounts).
-- **Delete:** `posts_delete` discards a post that is not published yet, including a scheduled one,
-  and deletes its media from Ampost storage. It cannot take down a published post.
+- **Delete unpublished posts:** `posts_discard` (formerly posts_delete) discards a post that is not
+  published yet, including a scheduled one, and deletes its media from Ampost storage. It cannot
+  take down a published post.
 - **Change account access:** `accounts_connect` starts connecting a social account or reconnecting
   one; you sign in to the platform and approve access on its own page.
 - **Change the queue:** `queue_update` sets your weekly posting times.

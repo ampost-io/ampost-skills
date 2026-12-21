@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The plugin README and `schedule-week` name the MCP tool `posts_discard` (formerly `posts_delete`).
+  `social-media-posting` keeps `ampost posts delete` until it pins a CLI with `posts discard`.
+
 ## ampost-cli 0.3.0 (skills 0.2.7)
 
 - `social-media-posting` runs `ampost-cli@0.3.0`. Without `AMPOST_API_KEY`, the user can run

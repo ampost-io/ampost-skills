@@ -53,7 +53,7 @@ week's posts and queues them.
    `idempotencyKey` for each post, one after another, so each takes the next free slot. Reuse a key
    only to retry a call that timed out.
 9. **Report** a table: date and time (`scheduledFor`, shown in the queue's time zone), platforms and the
-   first line of each post. Rescheduling or deleting a queued post (`posts_update`, `posts_delete`)
+   first line of each post. Rescheduling or discarding a queued post (`posts_update`, `posts_discard`)
    frees its slot.
 
 ## Example
