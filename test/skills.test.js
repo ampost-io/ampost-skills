@@ -350,6 +350,64 @@ test("hermes: links to ampost.io carry ?ref=hermes", () => {
   }
 });
 
+// gemini-extension.json: the repo root is a Gemini CLI extension (`gemini extensions install
+// https://github.com/ampost-io/ampost-skills`, listed on geminicli.com/extensions). Gemini CLI loads the
+// hosted server from the manifest, GEMINI.md as context and every skill in skills/.
+// Fields: https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/reference.md
+const GEMINI_FIELDS = ["name", "version", "description", "mcpServers", "contextFileName", "excludeTools", "settings", "migratedTo", "plan", "themes"];
+const gemini = readJson("gemini-extension.json");
+
+test("gemini: the manifest has Gemini CLI's fields, named and versioned like the repo", () => {
+  for (const key of Object.keys(gemini)) assert.ok(GEMINI_FIELDS.includes(key), `${key} is not a gemini-extension.json field`);
+  assert.equal(gemini.name, "ampost");
+  assert.match(gemini.name, /^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase, numbers and dashes");
+  assert.equal(gemini.version, pkg.version, "version follows package.json");
+  assert.ok(gemini.description.length > 0 && gemini.description.length <= 500);
+  assert.equal(gemini.settings, undefined, "no key setting: the server signs in with OAuth");
+});
+
+test("gemini: the description names the 10 live platforms, LinkedIn only as coming soon and X with the plan note", () => {
+  for (const platform of platforms.filter((name) => name !== "linkedin")) {
+    const label = { twitter: "X", youtube: "YouTube", tiktok: "TikTok" }[platform] ?? platform[0].toUpperCase() + platform.slice(1);
+    assert.ok(gemini.description.includes(label), `description names ${label}`);
+  }
+  assert.match(gemini.description, /LinkedIn coming soon/);
+  assertPlatformNote(gemini.description, "gemini-extension.json");
+});
+
+test("gemini: the extension connects the hosted MCP server over Streamable HTTP with OAuth (no key)", () => {
+  assert.deepEqual(Object.keys(gemini.mcpServers), ["ampost"]);
+  const server = gemini.mcpServers.ampost;
+  assert.equal(server.httpUrl, snapshot.server, "httpUrl is Streamable HTTP, the full /mcp server");
+  assert.equal(server.url, undefined, "url would mean SSE, which Ampost does not serve");
+  assert.equal(server.headers, undefined, "a static Authorization header turns off OAuth sign-in");
+  assert.equal(server.trust, undefined, "extensions may not set trust; every write is confirmed");
+});
+
+test("gemini: the context file exists and names only real tools", () => {
+  assert.equal(gemini.contextFileName, "GEMINI.md");
+  assert.ok(existsSync(join(root, gemini.contextFileName)));
+  const text = read(gemini.contextFileName);
+  const named = [...text.matchAll(/`([^`\s]+)`/g)].map(([, code]) => code.match(TOOL_PATTERN)?.[1]).filter(Boolean);
+  assert.ok(named.length > 10);
+  for (const tool of named) assert.ok(tools.has(tool), `${tool} is not an Ampost MCP tool`);
+  for (const [, skill] of text.matchAll(/`([a-z]+(?:-[a-z]+)+)`/g)) assert.ok(skillNames.includes(skill), `no skill ${skill}`);
+  assert.ok(text.includes("/mcp auth ampost"), "says how to sign in");
+});
+
+test("gemini: the context file keeps the platform and ClawHub wording rules", () => {
+  const text = read(gemini.contextFileName);
+  for (const line of text.split("\n")) {
+    if (/TikTok/.test(line)) assert.doesNotMatch(line, /coming soon|coming_soon|PLATFORM_COMING_SOON/i, line);
+  }
+  assert.match(text, /LinkedIn is coming soon/);
+  assert.doesNotMatch(text, /without asking/i, "never publish or upload without asking the user");
+  assert.match(text, /only the files the user chose/);
+  assert.match(text, /get a clear yes/);
+  assert.match(text, /ask when to publish/);
+  for (const [url] of text.matchAll(AMPOST_LINK)) assert.match(url, /[?&]ref=gemini-cli/, url);
+});
+
 // plugin/: the Claude plugin (Claude Code marketplace and Anthropic's plugin directory): the hosted
 // MCP server and one skill, so Claude has one clear skill to pick instead of eight overlapping ones.
 test("plugin: ships exactly one skill, ampost", () => {

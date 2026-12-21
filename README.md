@@ -5,7 +5,7 @@ Post, schedule, repurpose and report on social media from your AI agent.
 YouTube, Pinterest, Bluesky, Telegram and Discord (LinkedIn is coming soon) through one API and
 one MCP server.
 
-This repo is a **Claude plugin marketplace**. Its plugin [`ampost`](plugin/) adds the hosted Ampost
+This repo is a **Claude plugin marketplace** and a **Gemini CLI extension**. Its plugin [`ampost`](plugin/) adds the hosted Ampost
 MCP server and one skill, `ampost`, that covers posting, scheduling, accounts and analytics. The repo
 also has seven task skills for other agents. They are plain [Agent Skills](https://agentskills.io), so
 they work in Codex, Cursor, VS Code, Gemini CLI, OpenCode, Windsurf and Claude Code.
@@ -60,6 +60,25 @@ For CI, headless runs (`claude -p`) or a shared machine, use an
 The skill calls the tools by name, so it works with either server. The plugin's server sends no
 key: a key in a plugin config would be shared with everyone who installs it, and a static
 `Authorization` header turns off the OAuth sign-in.
+
+## Install the extension in Gemini CLI
+
+The repo is also a [Gemini CLI extension](https://geminicli.com/extensions): one command adds the
+hosted Ampost MCP server, the task skills and a short context file (`GEMINI.md`) with the rules
+for posting safely.
+
+```bash
+gemini extensions install https://github.com/ampost-io/ampost-skills
+```
+
+Then sign in: start `gemini`, run `/mcp auth ampost` and sign in with your Ampost account in the
+browser. Choose Publish and read to post from Gemini, and click Allow. Check it the same way: ask
+Gemini to "list my Ampost platforms". `gemini extensions update ampost` pulls new versions.
+
+The extension's server is named `ampost`, like the one `gemini mcp add` adds. Keep one of them:
+when both exist, the one in `settings.json` wins. With an API key instead of signing in, skip the
+extension's server and add Ampost with `gemini mcp add ... --header "Authorization: Bearer ..."`
+([install guide](https://ampost.io/docs/mcp/install?ref=github)).
 
 ## Task skills
 
@@ -120,6 +139,8 @@ matching dashboard page.
   connector endpoint, 21 tools; `/mcp` has all of them), which you sign
   in to with your Ampost account (OAuth). Posts, media and account requests go to Ampost, which
   publishes them to the social accounts you connected. The plugin stores no key.
+- **The Gemini CLI extension:** connects `https://api.ampost.io/mcp` (all tools) the same way, with
+  OAuth sign-in and no key, and loads `GEMINI.md` and the skills. No commands, hooks or settings.
 - **The `ampost` skill and the task skills:** instructions only. They run no code and call only the Ampost MCP tools.
 - **`social-media-posting`:** for agents without the MCP server it runs `npx -y ampost-cli@0.2.1`
   (a pinned npm package) and Node's `fetch`, both only to `api.ampost.io`, with the API key the user
@@ -132,6 +153,8 @@ matching dashboard page.
 .claude-plugin/marketplace.json   the marketplace: one plugin, ampost, in plugin/
 plugin/                           the Claude plugin: manifest, .mcp.json (hosted MCP server, OAuth
                                   sign-in) and the one skill skills/ampost/
+gemini-extension.json, GEMINI.md  the Gemini CLI extension: hosted MCP server (OAuth sign-in), context
+                                  file; Gemini CLI also loads skills/
 skills/<name>/SKILL.md            the seven task skills
 skills/social-media-posting/      the CLI-based skill for skills.sh and ClawHub, with references/
 scripts/build-clawhub.mjs         copies it to dist/clawhub/ with ?ref=clawhub links

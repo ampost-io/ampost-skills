@@ -1,5 +1,11 @@
 # Changelog
 
+## Gemini CLI extension (skills 0.2.6)
+
+- The repo root is a Gemini CLI extension: `gemini extensions install https://github.com/ampost-io/ampost-skills`
+  adds the hosted MCP server (OAuth sign-in with `/mcp auth ampost`, no key), the skills and
+  `GEMINI.md`, a short context file with the rules for posting safely.
+
 ## Plugin 0.3.9
 
 - The skill names the dashboard page as Setup → Connections, the menu it has today.
