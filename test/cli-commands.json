@@ -1,6 +1,20 @@
 {
-  "source": "ampost-cli 0.2.1 --help",
+  "source": "ampost-cli 0.3.0 --help",
   "commands": {
+    "auth login": [
+      "--help",
+      "--json",
+      "--no-browser",
+      "--read-only"
+    ],
+    "auth status": [
+      "--help",
+      "--json"
+    ],
+    "auth logout": [
+      "--help",
+      "--json"
+    ],
     "login": [
       "--help",
       "--json",

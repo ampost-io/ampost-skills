@@ -1,5 +1,10 @@
 # Changelog
 
+## ampost-cli 0.3.0 (skills 0.2.7)
+
+- `social-media-posting` runs `ampost-cli@0.3.0`. Without `AMPOST_API_KEY`, the user can run
+  `ampost auth login` on their computer: it signs in through the browser and saves a key.
+
 ## Gemini CLI extension (skills 0.2.6)
 
 - The repo root is a Gemini CLI extension: `gemini extensions install https://github.com/ampost-io/ampost-skills`
