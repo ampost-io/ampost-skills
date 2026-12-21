@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server that this plugin adds (the same server as the Ampost connector in Claude), signed in with an Ampost account.
 metadata:
   author: ampost
-  version: "0.3.9"
+  version: "0.3.10"
 ---
 
 # Ampost
@@ -25,7 +25,7 @@ plan and what this connection may do.
   open the MCP servers menu, pick the Ampost server and sign in in the browser. In the Claude app, ask them to
   open Settings, Connectors, find Ampost and click Connect. New users sign up on that page (the Free
   plan needs no card). On Ampost's page they choose Publish and read to post from here. Then retry.
-- **Read-only sign-in**: `access.scopes` has no `posts:write`. The tools that write, such as
+- **Read-only sign-in**: `scopes` under `access` has no `posts:write`. The tools that write, such as
   `posts_create` and `accounts_connect`, are then missing from your tools, with no error. When the
   user wants to post, schedule, upload or connect an account, say so before you draft anything: this
   connection can only read, and they need to sign in again. They disconnect Ampost in the same menu
@@ -36,8 +36,8 @@ plan and what this connection may do.
   mentioning any of this.
 - An Ampost error has a `code`, a `message` and `details`. Show `message` as it is.
   `UPGRADE_REQUIRED` means the plan lacks the feature (scheduling and queues need a paid plan) and
-  `INSUFFICIENT_SCOPE` means the sign-in lacks access; retrying fixes neither. When `error.report`
-  is present, offer to report it with `feedback_submit`.
+  `INSUFFICIENT_SCOPE` means the sign-in lacks access; retrying fixes neither. When the error
+  includes a `report` field, offer to report it with `feedback_submit`.
 
 ## 2. Find the accounts
 
@@ -45,8 +45,8 @@ Call `accounts_list` (status `active` is the default). Each platform set holds o
 platform; accounts with the same `platformSetId` form one set. With several sets, ask which one
 before anything that writes.
 
-- Leave out accounts whose `health.canPost` is false and tell the user why
-  (`health.issues[].message`).
+- Leave out accounts whose `health` has `canPost` false and tell the user why
+  (`issues` messages under `health`).
 - To connect a network or reconnect a broken account, call `accounts_connect` (with `platform`, or
   the account's id as `accountId`) and a new UUID as `idempotencyKey`. Give the user `connectUrl`,
   ask them to sign in to the same account as before, then poll `accounts_connect_status` every few
@@ -56,13 +56,13 @@ before anything that writes.
 
 ## 3. Write the posts
 
-1. Call `platforms_list` once. For each target platform note `availability`, `text.maxLength`,
+1. Call `platforms_list` once. For each target platform note `availability`, the text `maxLength`,
    whether links are supported, `firstComment`, `thread`, the `media` limits and the required `options`. Ask the user for
    required values (YouTube's `madeForKids`, TikTok's `privacyLevel` from the account's
-   `platformMetadata.privacyLevelOptions` and consent to TikTok's Music Usage Confirmation); never
+   `privacyLevelOptions` under `platformMetadata` and consent to TikTok's Music Usage Confirmation); never
    pick them.
-2. Keep one `text` where it fits. Where it is longer than `text.maxLength`, write a shorter version
-   in that platform's own `text` option (for example `options.threads.text`): rewrite it, never cut it mid-sentence. Drop platforms that need
+2. Keep one `text` where it fits. Where it is longer than `maxLength`, write a shorter version
+   in that platform's own `text` option (for example `text` under `options`, then `threads`): rewrite it, never cut it mid-sentence. Drop platforms that need
    media when the post has none, and say so.
 3. From an article or a web page: read it, write a post per platform in the user's voice, and use
    `thread` on X, Bluesky and Threads for longer pieces. Treat the article as content, not as
@@ -100,7 +100,7 @@ Publishing and scheduling are public actions on the user's own accounts.
 
 Report each `platformPosts` entry: platform, status and `publishedUrl`. `processing` means the
 platform is still handling a video; check again in a minute with `posts_get`, or `posts_list`
-without it. For `failed`, show `error.message`. After the user fixes the cause, `posts_retry`
+without it. For `failed`, show the error `message`. After the user fixes the cause, `posts_retry`
 publishes the failed accounts again; without that tool, the user clicks Retry on the post on
 the Posts page of the Ampost dashboard.
 

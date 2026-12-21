@@ -466,8 +466,11 @@ test("plugin: no command-like text (the directory refuses slash commands, code, 
   }
 });
 
-test("plugin: the skill has no web addresses or links", () => {
-  // Once the plugin is live, the directory refuses a text change in any file with web addresses,
+test("plugin: the skill has no web addresses, links, or domain-like dotted paths", () => {
+  // Once the plugin is live, the directory refuses a text change in any file with web addresses or
+  // code that looks like a domain (e.g. `error.report` matches the `.report` TLD, like `window.top`),
   // except the README, changelog, licence and link fields.
-  assert.doesNotMatch(read("plugin/skills/ampost/SKILL.md"), /https?:\/\/|\]\(|\bhttps\b|\bURLs?\b|download/);
+  const text = read("plugin/skills/ampost/SKILL.md");
+  assert.doesNotMatch(text, /https?:\/\/|\]\(|\bhttps\b|\bURLs?\b|download/);
+  assert.doesNotMatch(text, /[a-zA-Z0-9_-]+\.[a-zA-Z]{2,}/, "dotted identifiers can look like a web address (e.g. error.report)");
 });

@@ -11,6 +11,12 @@
   adds the hosted MCP server (OAuth sign-in with `/mcp auth ampost`, no key), the skills and
   `GEMINI.md`, a short context file with the rules for posting safely.
 
+## Plugin 0.3.10
+
+- The skill drops dotted field paths (`error.report` and other `a.b` names): Anthropic's plugin
+  directory flags dotted identifiers that look like domain names (`.report` is a real TLD, like
+  `window.top`).
+
 ## Plugin 0.3.9
 
 - The skill names the dashboard page as Setup → Connections, the menu it has today.
