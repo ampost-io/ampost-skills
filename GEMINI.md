@@ -24,8 +24,9 @@ plan and what this connection may do.
   say so before you draft anything: they run `/mcp auth ampost` again and choose Publish and read.
   When `role` is `viewer`, an owner or admin of the workspace has to change the role first.
 - An Ampost error has a `code`, a `message` and `details`. Show `message` as it is.
-  `UPGRADE_REQUIRED` means the plan lacks the feature (scheduling and queues need a paid plan) and
-  `INSUFFICIENT_SCOPE` means the sign-in lacks access; retrying fixes neither.
+  `UPGRADE_REQUIRED` means the plan lacks the feature (Free includes 5 scheduled posts per 30 days;
+  higher limits and extra features need a paid plan) and `INSUFFICIENT_SCOPE` means the sign-in
+  lacks access; retrying fixes neither.
 
 ## Rules for every task
 
