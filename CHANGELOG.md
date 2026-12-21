@@ -1,5 +1,9 @@
 # Changelog
 
+## Plugin 0.3.9
+
+- The skill names the dashboard page as Setup → Connections, the menu it has today.
+
 ## Plugin 0.3.8
 
 - The skill drops the words the directory reads as web addresses (https, URL).

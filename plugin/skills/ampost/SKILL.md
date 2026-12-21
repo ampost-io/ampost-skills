@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server that this plugin adds (the same server as the Ampost connector in Claude), signed in with an Ampost account.
 metadata:
   author: ampost
-  version: "0.3.8"
+  version: "0.3.9"
 ---
 
 # Ampost
@@ -52,7 +52,7 @@ before anything that writes.
   ask them to sign in to the same account as before, then poll `accounts_connect_status` every few
   seconds until `connected`, `failed` or `expired`. Never publish to a network that is not connected.
 - `BOARD_NOT_SELECTED` (Pinterest): the user picks the default board in
-  the Ampost dashboard under Settings, Connections, on the Pinterest card.
+  the Ampost dashboard under Setup → Connections, on the Pinterest card.
 
 ## 3. Write the posts
 
