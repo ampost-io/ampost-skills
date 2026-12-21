@@ -130,14 +130,14 @@ The skills use only the Agent Skills fields (`name`, `description`, `license`, `
 Claude chat (claude.ai and the desktop and mobile apps): add the
 [Ampost connector](https://claude.ai/directory/ampost) and sign in with your Ampost account. The
 skills can be added too: zip one skill folder and add it under Settings, Capabilities, Skills. The
-connector has fewer tools than the full server (no direct upload, platform sets, retry, Pinterest
+connector has fewer tools than the full server (no platform sets, retry, Pinterest
 boards or CSV import); where a tool is missing, the skills use another one or send the user to the
 matching dashboard page.
 
 ## What the plugin and the skills run and send
 
 - **MCP server:** the plugin connects one remote server, `https://api.ampost.io/mcp/connector` (Ampost's
-  connector endpoint, 21 tools; `/mcp` has all of them), which you sign
+  connector endpoint, 22 tools; `/mcp` has all of them), which you sign
   in to with your Ampost account (OAuth). Posts, media and account requests go to Ampost, which
   publishes them to the social accounts you connected. The plugin stores no key.
 - **The Gemini CLI extension:** connects `https://api.ampost.io/mcp` (all tools) the same way, with
