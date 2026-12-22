@@ -17,7 +17,7 @@ metadata:
     homepage: https://ampost.io/?ref=skills-sh
 ---
 
-# Ampost: post to Instagram, YouTube, Threads + 7 more
+# Ampost: post to Instagram, YouTube, Threads + 8 more
 
 [Ampost](https://ampost.io/?ref=skills-sh) publishes to Instagram, Facebook, LinkedIn, Threads, TikTok,
 YouTube, Pinterest, Bluesky, Telegram, Discord and X through one API. This skill drives it from the

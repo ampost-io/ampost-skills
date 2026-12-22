@@ -175,7 +175,7 @@ claude --plugin-dir plugin                # try the plugin without installing it
 
 `test/mcp-tools.json` is exported from the Ampost server code. A skill that names a tool or an
 argument the server does not have fails the tests. `test/cli-commands.json` is the `ampost --help` of
-`ampost-cli` 0.2.0; `social-media-posting` fails the tests if it runs a command or flag the CLI lacks.
+`ampost-cli` 0.4.1; `social-media-posting` fails the tests if it runs a command or flag the CLI lacks.
 
 ### Publish to ClawHub
 
@@ -186,7 +186,7 @@ under MIT-0:
 ```bash
 npm run build:clawhub
 clawhub skill publish dist/clawhub/social-media-posting --slug social-media-posting \
-  --name "Ampost: post to Instagram, YouTube, Threads + 7 more" --owner ampost --version 0.2.6 --categories communication --dry-run
+  --name "Ampost: post to Instagram, YouTube, Threads + 8 more" --owner ampost --version 0.2.9 --categories communication --dry-run
 ```
 
 Run it again without `--dry-run` to publish.
