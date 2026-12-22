@@ -22,9 +22,9 @@ clawhub install social-media-posting                                  # ClawHub,
 ```
 
 Then give the agent an [API key](https://ampost.io/app/settings/api-keys?ref=github) in
-`AMPOST_API_KEY` (or run `npx -y ampost-cli@0.4.1 auth login` once on your computer: it signs in
+`AMPOST_API_KEY` (or run `npx -y ampost-cli@0.4.2 auth login` once on your computer: it signs in
 through the browser and saves a key), and connect your social accounts in the [dashboard](https://ampost.io/app?ref=github).
-The skill runs `npx ampost-cli@0.4.1` (a pinned version, Node.js 18 or later) for posting, scheduling, CSV import, account
+The skill runs `npx ampost-cli@0.4.2` (a pinned version, Node.js 18 or later) for posting, scheduling, CSV import, account
 checks and analytics, and Node's `fetch` for the few platform options the CLI has no flag for
 (YouTube's `madeForKids`, a text per platform, threads). Its `references/` hold one page per task:
 the same seven tasks as the task skills.
@@ -143,7 +143,7 @@ matching dashboard page.
 - **The Gemini CLI extension:** connects `https://api.ampost.io/mcp` (all tools) the same way, with
   OAuth sign-in and no key, and loads `GEMINI.md` and the skills. No commands, hooks or settings.
 - **The `ampost` skill and the task skills:** instructions only. They run no code and call only the Ampost MCP tools.
-- **`social-media-posting`:** for agents without the MCP server it runs `npx -y ampost-cli@0.4.1`
+- **`social-media-posting`:** for agents without the MCP server it runs `npx -y ampost-cli@0.4.2`
   (a pinned npm package) and Node's `fetch`, both only to `api.ampost.io`, with the API key the user
   put in `AMPOST_API_KEY`. When the Ampost MCP tools are connected, it uses them instead.
 - No hooks, no telemetry, no other hosts.
@@ -175,7 +175,7 @@ claude --plugin-dir plugin                # try the plugin without installing it
 
 `test/mcp-tools.json` is exported from the Ampost server code. A skill that names a tool or an
 argument the server does not have fails the tests. `test/cli-commands.json` is the `ampost --help` of
-`ampost-cli` 0.4.1; `social-media-posting` fails the tests if it runs a command or flag the CLI lacks.
+`ampost-cli` 0.4.2; `social-media-posting` fails the tests if it runs a command or flag the CLI lacks.
 
 ### Publish to ClawHub
 

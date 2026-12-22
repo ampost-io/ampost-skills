@@ -1,5 +1,5 @@
 {
-  "source": "ampost-cli 0.4.1 --help",
+  "source": "ampost-cli 0.4.2 --help",
   "commands": {
     "auth login": [
       "--help",

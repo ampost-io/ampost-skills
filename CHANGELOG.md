@@ -4,6 +4,7 @@
 
 - `social-media-posting` lists `linkedin` among the values of `-p`, and its title counts all 11 platforms.
 - The weekly report skills say that LinkedIn, like Discord, has no analytics.
+- `social-media-posting` runs `ampost-cli@0.4.2`.
 
 ## Plugin 0.3.13, skills 0.2.9 (ampost-cli 0.4.1)
 
