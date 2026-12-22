@@ -31,7 +31,8 @@ about our new pricing", "How did my social media do this week?"
 ## What Claude can do in your name
 
 The server's tools act on your Ampost workspace and the social accounts you connected to it. Claude
-shows you a preview and asks before it publishes, schedules or deletes anything.
+shows you a preview and asks before it publishes, schedules or deletes anything, or disconnects an
+account.
 
 - **Publish and schedule:** `posts_create` publishes a post now, schedules it or puts it in your
   queue; `posts_publish` publishes a draft or scheduled post now. Published posts are public on the
@@ -41,7 +42,9 @@ shows you a preview and asks before it publishes, schedules or deletes anything.
   published yet, including a scheduled one, and deletes its media from Ampost storage. It cannot
   take down a published post.
 - **Change account access:** `accounts_connect` starts connecting a social account or reconnecting
-  one; you sign in to the platform and approve access on its own page.
+  one; you sign in to the platform and approve access on its own page. `accounts_disconnect`
+  disconnects a social account from Ampost and deletes its stored access. Published posts stay up,
+  posts still scheduled for that account will fail, and you can reconnect it later.
 - **Change the queue:** `queue_update` sets your weekly posting times.
 - **Upload media:** `media_upload_direct` uploads a file you chose directly to Ampost; `media_upload_create` gives you a page to upload a file from your device.
 - **Send feedback:** `feedback_submit` sends a bug report or suggestion to Ampost, only when you

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server that this plugin adds (the same server as the Ampost connector in Claude), signed in with an Ampost account.
 metadata:
   author: ampost
-  version: "0.3.11"
+  version: "0.3.12"
 ---
 
 # Ampost

@@ -1,5 +1,9 @@
 # Changelog
 
+## Plugin 0.3.12
+
+- The plugin README also describes `accounts_disconnect`, matching all 23 tools on `/mcp/connector`.
+
 ## ampost-cli 0.4.0 (skills 0.2.8)
 
 - The plugin README and `schedule-week` name the MCP tool `posts_discard` (formerly `posts_delete`).
