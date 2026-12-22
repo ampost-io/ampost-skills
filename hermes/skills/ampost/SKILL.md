@@ -1,6 +1,6 @@
 ---
 name: ampost
-description: Publish, schedule and track social media posts through Ampost's hosted MCP server. Use when the user mentions Ampost, or asks to post, schedule or cross-post text, images or video to Instagram, Facebook, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram or Discord (X depends on plan), connect or fix a social account, check a post's status or read post analytics.
+description: Publish, schedule and track social media posts through Ampost's hosted MCP server. Use when the user mentions Ampost, or asks to post, schedule or cross-post text, images or video to Instagram, Facebook, LinkedIn, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram or Discord (X depends on plan), connect or fix a social account, check a post's status or read post analytics.
 license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) added in Hermes with OAuth sign-in.
 metadata:

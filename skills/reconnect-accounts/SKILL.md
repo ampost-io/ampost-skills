@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, with account access, and a browser where the user can sign in to the social platform.
 metadata:
   author: ampost
-  version: "0.2.8"
+  version: "0.2.9"
 ---
 
 # Reconnect broken accounts

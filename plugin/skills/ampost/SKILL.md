@@ -1,11 +1,11 @@
 ---
 name: ampost
-description: Publish, schedule and track social media posts with Ampost. Use when the user mentions Ampost, or asks to post, schedule or cross-post text, images or video (Reels, Shorts, TikTok) to Instagram, Facebook, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram or Discord (X depends on plan), turn a blog post into social posts, plan a week of posts, connect or fix a social account, check a post's status or report on social media results.
+description: Publish, schedule and track social media posts with Ampost. Use when the user mentions Ampost, or asks to post, schedule or cross-post text, images or video (Reels, Shorts, TikTok) to Instagram, Facebook, LinkedIn, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram or Discord (X depends on plan), turn a blog post into social posts, plan a week of posts, connect or fix a social account, check a post's status or report on social media results.
 license: MIT
 compatibility: Needs the Ampost MCP server that this plugin adds (the same server as the Ampost connector in Claude), signed in with an Ampost account.
 metadata:
   author: ampost
-  version: "0.3.12"
+  version: "0.3.13"
 ---
 
 # Ampost
@@ -13,8 +13,8 @@ metadata:
 Use the Ampost MCP tools for this work. Some clients add a prefix to the tool names; match on the
 end of the name. The tool schemas define the
 accepted fields: read them instead of guessing. Never assume a platform's limits from memory; they
-come from `platforms_list`. LinkedIn is coming soon: posting to it answers 403
-`PLATFORM_COMING_SOON` for most accounts.
+come from `platforms_list`. On LinkedIn, posts go to the user's
+personal profile; Company Pages are not supported.
 
 ## 1. Check the connection
 

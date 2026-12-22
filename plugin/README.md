@@ -1,8 +1,8 @@
 # Ampost plugin for Claude
 
 Post, schedule and analyze social media from Claude. [Ampost](https://ampost.io?ref=claude-plugin)
-publishes to Instagram, Facebook, Threads, TikTok, X (depends on plan), YouTube, Pinterest, Bluesky,
-Telegram and Discord through one API. LinkedIn is coming soon.
+publishes to Instagram, Facebook, LinkedIn, Threads, TikTok, X (depends on plan), YouTube, Pinterest, Bluesky,
+Telegram and Discord through one API.
 
 The plugin has two parts:
 

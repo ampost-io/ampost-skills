@@ -1,5 +1,11 @@
 # Changelog
 
+## Plugin 0.3.13, skills 0.2.9 (ampost-cli 0.4.1)
+
+- LinkedIn is live on Ampost: the plugin, skills and extension name it as a platform. Posts go to the
+  user's personal profile; Company Pages and LinkedIn analytics are not supported.
+- `social-media-posting` runs `ampost-cli@0.4.1`.
+
 ## Plugin 0.3.12
 
 - The plugin README also describes `accounts_disconnect`, matching all 23 tools on `/mcp/connector`.

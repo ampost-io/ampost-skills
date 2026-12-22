@@ -11,7 +11,7 @@
     {
       "name": "ampost",
       "source": "./plugin",
-      "description": "Post to Instagram, Facebook, Threads, TikTok, YouTube, Pinterest, Bluesky, Telegram, Discord and X (X depends on plan) from Claude: the Ampost MCP server plus one skill for posting, scheduling, a week of queued content, video repurposing, account reconnects and analytics",
+      "description": "Post to Instagram, Facebook, LinkedIn, Threads, TikTok, YouTube, Pinterest, Bluesky, Telegram, Discord and X (X depends on plan) from Claude: the Ampost MCP server plus one skill for posting, scheduling, a week of queued content, video repurposing, account reconnects and analytics",
       "category": "productivity"
     }
   ]

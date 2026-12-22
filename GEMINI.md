@@ -2,7 +2,7 @@
 
 This extension connects the hosted Ampost MCP server (`ampost`), which publishes to the user's own
 social accounts: Instagram, Facebook, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram and
-Discord. LinkedIn is coming soon: posting to it answers 403 `PLATFORM_COMING_SOON` for most accounts.
+Discord. On LinkedIn, posts go to the user's personal profile; Company Pages are not supported.
 Its skills (`post-everywhere`, `blog-to-posts`, `schedule-week`, `repurpose-video`,
 `weekly-analytics-report`, `reconnect-accounts`, `csv-bulk-import`) walk through each task step by
 step; activate the one that fits.

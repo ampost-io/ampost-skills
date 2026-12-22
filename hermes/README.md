@@ -2,8 +2,8 @@
 
 The official [Ampost](https://ampost.io?ref=hermes) plugin for [Hermes Agent](https://hermesagent.com)
 and other clients that read [Agent Plugins](https://agent-plugins.org) packages. Publish, schedule and
-track posts on Instagram, Facebook, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram and
-Discord (LinkedIn is coming soon) through Ampost's hosted Model Context Protocol server.
+track posts on Instagram, Facebook, LinkedIn, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram and
+Discord through Ampost's hosted Model Context Protocol server.
 
 It is a portable Agent Plugins v1 package: `plugin.json`, `mcp.json` (the hosted MCP server at
 `https://api.ampost.io/mcp`, Streamable HTTP) and one `ampost` skill. There is no plugin code and no API

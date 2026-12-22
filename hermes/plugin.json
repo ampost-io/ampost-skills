@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ampost",
   "version": "1.0.0",
-  "description": "Publish, schedule and analyze social media posts on Instagram, Facebook, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram and Discord (X depends on plan; LinkedIn coming soon) through Ampost's hosted MCP server, with a workflow skill for connecting accounts, checking each platform's rules, validating before posting and reading results.",
+  "description": "Publish, schedule and analyze social media posts on Instagram, Facebook, LinkedIn, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram and Discord (X depends on plan) through Ampost's hosted MCP server, with a workflow skill for connecting accounts, checking each platform's rules, validating before posting and reading results.",
   "author": {
     "name": "Ampost",
     "email": "support@ampost.io",

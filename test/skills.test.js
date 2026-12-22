@@ -172,9 +172,9 @@ for (const name of skillNames) {
   });
 }
 
-/** LinkedIn only as "coming soon", TikTok never as "coming soon", and X only with "depends on plan". */
+/** LinkedIn and TikTok never as "coming soon", and X only with "depends on plan". */
 function assertPlatformNote(text, where) {
-  if (text.includes("LinkedIn")) assert.match(text, /coming soon/i, `${where}: LinkedIn is named as available`);
+  assert.doesNotMatch(text, /LinkedIn[^.;]*coming soon/i, `${where}: LinkedIn is live, not coming soon`);
   assert.doesNotMatch(text, /TikTok[^.;]*coming soon/i, `${where}: TikTok is live, not coming soon`);
   if (/\bX\b/.test(text)) assert.match(text, /X depends on plan|X, which depends on plan|where X depends on plan/, `${where}: X needs the plan note`);
 }
@@ -270,10 +270,9 @@ test(`${UMBRELLA}: the router lists a reference file for each task skill`, () =>
   }
 });
 
-test(`${UMBRELLA}: names LinkedIn only as coming soon, and TikTok as live`, () => {
+test(`${UMBRELLA}: names LinkedIn and TikTok as live`, () => {
   for (const line of skillText(UMBRELLA).split("\n")) {
-    if (/LinkedIn/.test(line)) assert.match(line, /coming soon|coming_soon|PLATFORM_COMING_SOON/i, line);
-    if (/TikTok/.test(line)) assert.doesNotMatch(line, /coming soon|coming_soon|PLATFORM_COMING_SOON/i, line);
+    if (/LinkedIn|TikTok/.test(line)) assert.doesNotMatch(line, /coming soon|coming_soon|PLATFORM_COMING_SOON/i, line);
   }
 });
 
@@ -366,12 +365,11 @@ test("gemini: the manifest has Gemini CLI's fields, named and versioned like the
   assert.equal(gemini.settings, undefined, "no key setting: the server signs in with OAuth");
 });
 
-test("gemini: the description names the 10 live platforms, LinkedIn only as coming soon and X with the plan note", () => {
-  for (const platform of platforms.filter((name) => name !== "linkedin")) {
-    const label = { twitter: "X", youtube: "YouTube", tiktok: "TikTok" }[platform] ?? platform[0].toUpperCase() + platform.slice(1);
+test("gemini: the description names the 11 platforms, and X with the plan note", () => {
+  for (const platform of platforms) {
+    const label = { twitter: "X", youtube: "YouTube", tiktok: "TikTok", linkedin: "LinkedIn" }[platform] ?? platform[0].toUpperCase() + platform.slice(1);
     assert.ok(gemini.description.includes(label), `description names ${label}`);
   }
-  assert.match(gemini.description, /LinkedIn coming soon/);
   assertPlatformNote(gemini.description, "gemini-extension.json");
 });
 
@@ -400,7 +398,7 @@ test("gemini: the context file keeps the platform and ClawHub wording rules", ()
   for (const line of text.split("\n")) {
     if (/TikTok/.test(line)) assert.doesNotMatch(line, /coming soon|coming_soon|PLATFORM_COMING_SOON/i, line);
   }
-  assert.match(text, /LinkedIn is coming soon/);
+  assert.match(text, /On LinkedIn, posts go to the user's personal profile/);
   assert.doesNotMatch(text, /without asking/i, "never publish or upload without asking the user");
   assert.match(text, /only the files the user chose/);
   assert.match(text, /get a clear yes/);

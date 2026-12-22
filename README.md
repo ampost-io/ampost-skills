@@ -1,8 +1,8 @@
 # Ampost skills
 
 Post, schedule, repurpose and report on social media from your AI agent.
-[Ampost](https://ampost.io?ref=github) publishes to Instagram, Facebook, Threads, TikTok, X,
-YouTube, Pinterest, Bluesky, Telegram and Discord (LinkedIn is coming soon) through one API and
+[Ampost](https://ampost.io?ref=github) publishes to Instagram, Facebook, LinkedIn, Threads, TikTok, X,
+YouTube, Pinterest, Bluesky, Telegram and Discord through one API and
 one MCP server.
 
 This repo is a **Claude plugin marketplace** and a **Gemini CLI extension**. Its plugin [`ampost`](plugin/) adds the hosted Ampost
@@ -22,9 +22,9 @@ clawhub install social-media-posting                                  # ClawHub,
 ```
 
 Then give the agent an [API key](https://ampost.io/app/settings/api-keys?ref=github) in
-`AMPOST_API_KEY` (or run `npx -y ampost-cli@0.4.0 auth login` once on your computer: it signs in
+`AMPOST_API_KEY` (or run `npx -y ampost-cli@0.4.1 auth login` once on your computer: it signs in
 through the browser and saves a key), and connect your social accounts in the [dashboard](https://ampost.io/app?ref=github).
-The skill runs `npx ampost-cli@0.4.0` (a pinned version, Node.js 18 or later) for posting, scheduling, CSV import, account
+The skill runs `npx ampost-cli@0.4.1` (a pinned version, Node.js 18 or later) for posting, scheduling, CSV import, account
 checks and analytics, and Node's `fetch` for the few platform options the CLI has no flag for
 (YouTube's `madeForKids`, a text per platform, threads). Its `references/` hold one page per task:
 the same seven tasks as the task skills.
@@ -143,7 +143,7 @@ matching dashboard page.
 - **The Gemini CLI extension:** connects `https://api.ampost.io/mcp` (all tools) the same way, with
   OAuth sign-in and no key, and loads `GEMINI.md` and the skills. No commands, hooks or settings.
 - **The `ampost` skill and the task skills:** instructions only. They run no code and call only the Ampost MCP tools.
-- **`social-media-posting`:** for agents without the MCP server it runs `npx -y ampost-cli@0.4.0`
+- **`social-media-posting`:** for agents without the MCP server it runs `npx -y ampost-cli@0.4.1`
   (a pinned npm package) and Node's `fetch`, both only to `api.ampost.io`, with the API key the user
   put in `AMPOST_API_KEY`. When the Ampost MCP tools are connected, it uses them instead.
 - No hooks, no telemetry, no other hosts.
