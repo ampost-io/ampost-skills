@@ -1,5 +1,10 @@
 # Changelog
 
+## Skills 0.2.10
+
+- `social-media-posting` lists `linkedin` among the values of `-p`, and its title counts all 11 platforms.
+- The weekly report skills say that LinkedIn, like Discord, has no analytics.
+
 ## Plugin 0.3.13, skills 0.2.9 (ampost-cli 0.4.1)
 
 - LinkedIn is live on Ampost: the plugin, skills and extension name it as a platform. Posts go to the

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, and the video as a public https URL or a file the user can upload.
 metadata:
   author: ampost
-  version: "0.2.9"
+  version: "0.2.10"
 ---
 
 # Repurpose a video for Reels and Shorts

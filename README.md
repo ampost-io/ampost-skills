@@ -186,7 +186,7 @@ under MIT-0:
 ```bash
 npm run build:clawhub
 clawhub skill publish dist/clawhub/social-media-posting --slug social-media-posting \
-  --name "Ampost: post to Instagram, YouTube, Threads + 8 more" --owner ampost --version 0.2.9 --categories communication --dry-run
+  --name "Ampost: post to Instagram, YouTube, Threads + 8 more" --owner ampost --version 0.2.10 --categories communication --dry-run
 ```
 
 Run it again without `--dry-run` to publish.

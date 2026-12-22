@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs Node.js 18 or later (npx runs ampost-cli@0.4.1, a fixed version, from npm) and an Ampost API key in AMPOST_API_KEY. The hosted Ampost MCP server is optional.
 metadata:
   author: ampost
-  version: "0.2.9"
+  version: "0.2.10"
   openclaw:
     requires:
       env:
@@ -76,9 +76,9 @@ ampost post "We just shipped dark mode" -p threads,bluesky,facebook --dry-run --
 ampost post "We just shipped dark mode" -p threads,bluesky,facebook --idempotency-key 0b6c1e8a-4f0e-4d39-9a51-2b6f0c7d9e21 --wait --json
 ```
 
-- `-p` takes `instagram`, `facebook`, `threads`, `tiktok`, `youtube`, `pinterest`, `bluesky`,
-  `telegram`, `discord` and `x` (or `twitter`), from the default platform set. `--platform-set <id>` picks
-  another set (`ampost platform-sets list --json`).
+- `-p` takes `instagram`, `facebook`, `linkedin`, `threads`, `tiktok`, `youtube`, `pinterest`,
+  `bluesky`, `telegram`, `discord` and `x` (or `twitter`), from the default platform set.
+  `--platform-set <id>` picks another set (`ampost platform-sets list --json`).
 - **When:** ask the user unless they said. Now is the CLI default; `--schedule 2026-12-01T09:00:00+01:00` (ISO 8601 with an offset), `--queue`
   (the set's next free queue slot) or `--draft`.
 - **Media:** `-m ./photo.jpg` or `-m https://...` (repeatable), with `--alt-text` per file in order.

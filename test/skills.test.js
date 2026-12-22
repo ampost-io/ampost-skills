@@ -276,6 +276,14 @@ test(`${UMBRELLA}: names LinkedIn and TikTok as live`, () => {
   }
 });
 
+test(`${UMBRELLA}: the title counts every platform and the -p list names each one`, () => {
+  const [, named, more] = umbrella.body.match(/^# Ampost: post to (.+) \+ (\d+) more$/m);
+  assert.equal(named.split(", ").length + Number(more), platforms.length, "SKILL.md title");
+  assert.ok(read("README.md").includes(`post to ${named} + ${more} more"`), "the ClawHub name in README.md matches the title");
+  const list = umbrella.body.match(/^- `-p` takes ([\s\S]*?), from the default platform set/m)[1];
+  for (const platform of platforms) assert.ok(list.includes(`\`${platform}\``), `-p list misses ${platform}`);
+});
+
 test("no skill and no README line calls TikTok coming soon", () => {
   const texts = [...taskSkills.map((name) => [name, skillText(name)]), ["README.md", read("README.md")]];
   for (const [where, text] of texts) {

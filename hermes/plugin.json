@@ -11,7 +11,7 @@
   "homepage": "https://ampost.io/docs/mcp?ref=hermes",
   "repository": "https://github.com/ampost-io/ampost-skills",
   "license": "MIT",
-  "keywords": ["ampost", "social-media", "publishing", "scheduling", "instagram", "tiktok", "youtube", "threads", "bluesky", "mcp"],
+  "keywords": ["ampost", "social-media", "publishing", "scheduling", "instagram", "linkedin", "tiktok", "youtube", "threads", "bluesky", "mcp"],
   "extensions": {
     "com.nousresearch.hermes": {
       "servers": {

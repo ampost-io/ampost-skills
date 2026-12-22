@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ampost MCP server (https://api.ampost.io/mcp) connected in the agent, with analytics read access.
 metadata:
   author: ampost
-  version: "0.2.9"
+  version: "0.2.10"
 ---
 
 # Weekly analytics report
@@ -21,8 +21,9 @@ only numbers the tools return; never estimate a missing one.
   `INSUFFICIENT_SCOPE` means the sign-in or key lacks `analytics:read`.
 - What has analytics: Facebook Pages, Instagram, Threads, TikTok, Bluesky, YouTube and Pinterest
   accounts (YouTube and Pinterest only for posts published through Ampost), X accounts that opted in
-  (`accounts_set_analytics`), and Telegram followers. Discord has none. 403 `ANALYTICS_NOT_ENABLED`
-  means none of the matching accounts has analytics; `details.accounts` says why per account.
+  (`accounts_set_analytics`), and Telegram followers. LinkedIn and Discord have none. 403
+  `ANALYTICS_NOT_ENABLED` means none of the matching accounts has analytics; `details.accounts` says
+  why per account.
 - Numbers are as fresh as `syncedAt`: Ampost reads them in the background, and Meta can lag a day or
   two. Say so when the latest days look low.
 
