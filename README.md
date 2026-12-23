@@ -196,6 +196,7 @@ Run it again without `--dry-run` to publish.
 - [Ampost](https://ampost.io?ref=github)
 - [MCP server docs](https://ampost.io/docs/mcp?ref=github)
 - [API docs](https://ampost.io/docs?ref=github)
+- [Facts](https://ampost.io/facts?ref=github): prices, limits and supported networks
 - [Privacy](https://ampost.io/privacy?ref=github) and [terms](https://ampost.io/tos?ref=github)
 
 ## License
