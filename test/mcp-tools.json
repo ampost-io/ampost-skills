@@ -179,7 +179,8 @@
       "scope": "media:write",
       "readOnly": false,
       "arguments": [
-        "fileName"
+        "fileName",
+        "sizeBytes"
       ],
       "required": []
     },
@@ -188,7 +189,8 @@
       "scope": "media:write",
       "readOnly": false,
       "arguments": [
-        "fileName"
+        "fileName",
+        "sizeBytes"
       ],
       "required": []
     },
